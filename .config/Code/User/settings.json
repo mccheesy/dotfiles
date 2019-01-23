@@ -1,0 +1,39 @@
+{
+    "auto-close-tag.SublimeText3Mode": true,
+    "breadcrumbs.enabled": true,
+    "editor.autoClosingBrackets": "languageDefined",
+    "editor.autoClosingQuotes": "languageDefined",
+    "editor.autoIndent": true,
+    "editor.autoSurround": "languageDefined",
+    "editor.fontFamily": "'Fira Code Light', 'monospace', monospace",
+    "editor.insertSpaces": true,
+    "editor.renderLineHighlight": "all",
+    "editor.renderWhitespace": "boundary",
+    "editor.rulers": [80, 100, 120],
+    "editor.tabSize": 4,
+    "editor.trimAutoWhitespace": true,
+    "editor.useTabStops": true,
+    "eslint.validate": [
+        "blade",
+        "html",
+        "javascript",
+        "vue"
+    ],
+    "files.watcherExclude": {
+        "**/.git/objects/**": true,
+        "**/.git/subtree-cache/**": true,
+        "**/node_modules/*/**": true,
+        "**/vendor/*/**":true
+    },
+    "workbench.colorTheme": "Revelation Contrast (rainglow)",
+    "workbench.startupEditor": "newUntitledFile",
+    "vim.autoindent": true,
+    "vim.changeWordIncludesWhitespace": true,
+    "vim.handleKeys": {
+        "<C-b>": false,
+    },
+    "vim.hlsearch": true,
+    "vim.incsearch": true,
+    "vim.neovimPath": "nvim",
+    "vim.surround": true,
+}
