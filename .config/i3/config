@@ -1,0 +1,201 @@
+# i3 config file
+# visual styling
+for_window [class="^.*"] border pixel 1
+gaps outer 0
+gaps inner 80
+
+# gruvbox color scheme
+set $fgcolor 	#ebdbb2
+set $bgcolor 	#282828
+set $hlcolor 	#32302f
+
+# black
+set $color0		#282828
+set $color8		#928374
+
+# red
+set $color1		#cc241d
+set $color9		#fb4934
+
+# green
+set $color2		#98971a
+set $color10	#b8bb26
+
+# yellow
+set $color3		#d79921
+set $color11	#fabd2f
+
+# blue
+set $color4		#458588
+set $color12	#83a598
+
+# magenta
+set $color5		#b16286
+set $color13	#d3869b
+
+# cyan
+set $color6		#689d6a
+set $color14	#8ec07c
+
+# white
+set $color7		#a89984
+set $color15	#ebdbb2
+
+# class border backgr. text indicator child_border
+client.focused $base0D $base0D $base00 $base01
+client.focused_inactive $base02 $base02 $base03 $base01
+client.unfocused $base01 $base01 $base03 $base01
+client.urgent $base02 $base08 $base07 $base08
+
+font pango: Fira Code 14
+
+# begin keybinds
+set $mod Mod1
+set $alt Mod4
+floating_modifier $mod
+
+# start applications
+bindsym $mod+Return exec kitty
+bindsym $mod+Shift+q kill
+bindsym $mod+d exec --no-startup-id rofi -show drun
+
+# change focus
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# move focused window
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# split
+bindsym $mod+b split h;exec notify-send 'tile horizontally'
+bindsym $mod+v split v;exec notify-send 'tile vertically'
+
+# enter fullscreen mode for the focused container
+bindsym $mod+f fullscreen toggle;exec notify-send 'fullscreen toggle'
+
+# change container layout (stacked, tabbed, toggle split)
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# toggle tiling / floating
+bindsym $mod+Shift+space floating toggle
+
+# change focus between tiling / floating windows
+bindsym $mod+space focus mode_toggle
+
+# focus the parent container
+bindsym $mod+a focus parent
+
+# Define names for default workspaces for which we configure key bindings later on.
+# We use variables to avoid repeating the names in multiple places.
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+
+# switch to workspace
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+
+# move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+
+# reload the configuration file
+bindsym $mod+Shift+c reload
+# restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+bindsym $mod+Shift+r restart
+# exit i3 (logs you out of your X session)
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Do you really want to exit i3?' -b 'Yes' 'i3-msg exit'"
+# shutdown
+bindsym $mod+Shift+Escape mode "$mode_system"
+set $mode_system (l)ock, (e)xit, switch_(u), (s)uspend, (h)ibernate, (r)eboot, (Shift+s)hutdown
+mode "$mode_system" {
+    bindsym l exec --no-startup-id i3exit lock, mode "default"
+    bindsym s exec --no-startup-id i3exit suspend, mode "default"
+    bindsym u exec --no-startup-id i3exit switch_user, mode "default"
+    bindsym e exec --no-startup-id i3exit logout, mode "default"
+    bindsym h exec --no-startup-id i3exit hibernate, mode "default"
+    bindsym r exec --no-startup-id i3exit reboot, mode "default"
+    bindsym Shift+s exec --no-startup-id i3exit shutdown, mode "default"
+
+    # Exit system mode: "Enter" or "Escape"
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+# Lock screen
+bindsym $mod+Control+q exec --no-startup-id betterlockscreen -l dim
+
+# Open specific applications in floating mode
+for_window [class="Clipgrab"] floating enable
+for_window [title="File Transfer*"] floating enable
+for_window [class="Galculator"] floating enable border pixel 1
+for_window [class="GParted"] floating enable border normal
+for_window [title="i3_help"] floating enable sticky enable border normal
+for_window [class="Oblogout"] fullscreen enable
+for_window [class="Simple-scan"] floating enable border normal
+for_window [class="(?i)System-config-printer.py"] floating enable border normal
+for_window [class="Skype"] floating enable border normal
+for_window [class="Timeset-gui"] floating enable border normal
+
+# automatically focus urgent windows
+for_window [urgent=latest] focus
+
+# resize window (you can also use the mouse for that)
+bindsym $mod+r mode "resize"
+mode "resize" {
+        bindsym h resize shrink width 10 px or 10 ppt
+        bindsym j resize grow height 10 px or 10 ppt
+        bindsym k resize shrink height 10 px or 10 ppt
+        bindsym l resize grow width 10 px or 10 ppt
+        bindsym Left resize shrink width 10 px or 10 ppt
+        bindsym Down resize grow height 10 px or 10 ppt
+        bindsym Up resize shrink height 10 px or 10 ppt
+        bindsym Right resize grow width 10 px or 10 ppt
+        bindsym Return mode "default"
+        bindsym Escape mode "default"
+        bindsym $mod+r mode "default"
+}
+
+# Start i3bar to display a workspace bar (plus the system information i3status
+# finds out, if available)
+bar {
+	font pango:Fira Code 10, FontAwesome 10
+        colors {
+		separator $bgcolor
+		background $bgcolor
+		statusline $base09
+		focused_workspace $bgcolor $bgcolor $base03
+		active_workspace $bgcolor $bgcolor $base02
+		inactive_workspace $bgcolor $bgcolor $base00
+		urgent_workspace $bgcolor $base11 $bgcolor
+	}
+	tray_output none
+	i3bar_command i3bar -t
+	# status_command i3status -c ~/.config/i3status/config
+	# status_command ~/.config/i3/i3status.sh
+	status_command i3blocks
+}
+
+# Autostart applications
+exec --no-startup-id xsetroot -solid "#282828"
+exec --no-startup-id xautolock -time 15 -locker blurlock
