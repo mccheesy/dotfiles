@@ -1,0 +1,127 @@
+# Personal aliases
+alias zshconfig="vi ~/.zshrc"
+alias   ohmyzsh="vi ~/.oh-my-zsh"
+alias        ls="ls -h --color=auto"
+alias        la="ls -ah --color=auto -I . -I .."
+alias        ll="ls -ahl"
+alias   "time?"="date +\"%I:%M\""
+alias     shrug="echo '¯\_(ツ)_/¯' | xclip -selection clipboard"
+alias     fight="echo '(ง'̀-'́)ง' | xclip -selection clipboard"
+alias     octal="stat -f '%A %a %N'"
+alias      dots="/usr/bin/git --git-dir=$HOME/.dots/ --work-tree=$HOME"
+
+# Vim aliases
+alias        vi="nvim"
+function     vf() {
+    local files
+    files=(${(f)"$(locate -Ai -0 $@ | grep -z -vE '~$' | fzf --read0 -0 -i -m)"})
+
+    if [[ -n $files ]]; then
+        vi -- $files
+        print -l $files[1]
+    fi
+}
+
+# Typing error aliases
+alias    "cd.."="cd .."
+alias    ":wq!"="exit"
+alias     ":wq"="exit"
+alias      "wq"="exit"
+
+# git aliases
+alias        ga="git add"
+alias       gaa="git add ."
+alias       gcm="git commit -m"
+alias        gd="git diff"
+alias      gdca="git diff --cached"
+alias       gdt="git diff-tree --no-commit-id --name-only -r"
+alias        gf="git fetch"
+alias       gfa="git fetch --all --prune"
+alias       gfo="git fetch origin"
+alias       ggf="git push --force origin $(git_current_branch)"
+
+alias       glg="git log --stat --color"
+alias      glgg="git log --graph --color"
+alias     glgga="git log --graph --decorate --all"
+alias      glgp="git log --stat --color -p"
+alias       glo="git log --oneline --decorate --color"
+alias      glog="git log --oneline --decorate --color --graph"
+alias       lol="git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
+alias      lola="git log --graph --decorate --pretty=oneline --abbrev-commit --all"
+
+alias        gm="git merge"
+alias        gp="git push"
+alias       gpd="git push --dry-run"
+alias       grb="git rebase"
+alias      grba="git rebase --abort"
+alias      grbc="git rebase --continue"
+alias      grbi="git rebase -i"
+alias      grbm="git rebase master"
+alias      grbs="git rebase --skip"
+
+alias       grh="git reset HEAD"
+alias      grhh="git reset HEAD --hard"
+
+alias        gs="git status"
+alias       gsb="git status -sb"
+
+alias  checkout="git checkout"
+alias      push="git push"
+alias    branch="git branch --list"
+alias     fetch="git fetch --all"
+alias       nah="git reset --hard;git clean -df;"
+alias      tree="git log --oneline --decorate --graph --all"
+
+# laravel/artisan
+function art() {
+    if [ -f bin/artisan ]; then
+        php bin/artisan "$@"
+    else
+        php artisan "$@"
+    fi
+}
+
+alias      dump="composer dump-autoload -o"
+
+alias      db:m="php artisan migrate"
+alias    db:ref="php artisan migrate:refresh"
+alias    db:rsd="php artisan migrate:refresh --seed"
+alias    db:rst="php artisan migrate:reset"
+alias    db:fre="php artisan migrate:fresh --seed"
+
+function db:rbk() {
+    if (( $# == 0 )); then
+        php artisan migrate:rollback
+    else
+        php artisan migrate:rollback --step=$1
+    fi
+}
+
+alias routes="php artisan route:list"
+alias   seed="php artisan db:seed"
+alias tinker="php artisan tinker"
+
+# phpunit goodness
+function pu() {
+    if [ -f vendor/bin/phpunit ]; then
+        vendor/bin/phpunit "$@"
+    else
+        phpunit "$@"
+    fi
+}
+
+function puf() {
+    if [ -f vendor/bin/phpunit ]; then
+        vendor/bin/phpunit --filter "$@"
+    else
+        phpunit --filter "$@"
+    fi
+}
+
+function pug() {
+    if [ -f vendor/bin/phpunit ]; then
+        vendor/bin/phpunit --group "$@"
+    else
+        phpunit --group "$@"
+    fi
+}
