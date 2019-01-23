@@ -1,5 +1,5 @@
 export PATH=$HOME/.local/bin:$HOME/.config/composer/vendor/bin:/usr/local/bin:/snap/bin:$PATH
-export ZSH=/home/jamesm/.oh-my-zsh
+export ZSH=$HOME/.oh-my-zsh
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm

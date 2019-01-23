@@ -1,6 +1,6 @@
 # Personal aliases
-alias zshconfig="vi ~/.zshrc"
-alias   ohmyzsh="vi ~/.oh-my-zsh"
+alias zshconfig="vi $HOME/.zshrc"
+alias   ohmyzsh="vi $HOME/.oh-my-zsh"
 alias        ls="ls -h --color=auto"
 alias        la="ls -ah --color=auto -I . -I .."
 alias        ll="ls -ahl"

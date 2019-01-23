@@ -1,2 +1,2 @@
 #!/bin/sh
-feh --bg-scale '/home/jamesm/Pictures/enter_the_dungeon.png' 
+feh --bg-scale '$HOME/Pictures/enter_the_dungeon.png' 
