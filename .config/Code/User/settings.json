@@ -37,6 +37,7 @@
     "vim.changeWordIncludesWhitespace": true,
     "vim.handleKeys": {
         "<C-b>": false,
+        "<C-w>": false,
     },
     "vim.hlsearch": true,
     "vim.incsearch": true,
