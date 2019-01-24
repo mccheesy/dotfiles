@@ -1,6 +1,7 @@
 {
     "auto-close-tag.SublimeText3Mode": true,
     "breadcrumbs.enabled": true,
+    "css.validate": false,
     "editor.autoClosingBrackets": "languageDefined",
     "editor.autoClosingQuotes": "languageDefined",
     "editor.autoIndent": true,
@@ -25,6 +26,9 @@
         "**/node_modules/*/**": true,
         "**/vendor/*/**":true
     },
+    "less.validate": false,
+    "scss.validate": false,
+    "stylelint.enable": true,
     "workbench.colorTheme": "Revelation Contrast (rainglow)",
     "workbench.startupEditor": "newUntitledFile",
     "vim.autoindent": true,
