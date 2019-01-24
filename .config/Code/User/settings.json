@@ -23,8 +23,10 @@
     "files.watcherExclude": {
         "**/.git/objects/**": true,
         "**/.git/subtree-cache/**": true,
+        "**/node_modules": true,
         "**/node_modules/*/**": true,
-        "**/vendor/*/**":true
+        "**/vendor": true,
+        "**/vendor/*/**": true
     },
     "less.validate": false,
     "scss.validate": false,
