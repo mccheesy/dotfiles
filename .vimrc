@@ -1,0 +1,65 @@
+set mouse=a
+
+" Use tabs instead of buffers
+set switchbuf=usetab,newtab
+
+" Enable linters
+let g:ale_sign_column_always=1
+let g:ale_echo_msg_format='[%linter%] %s [%severity%]'
+let g:ale_open_list=1
+let g:ale_list_window_size=5
+let g:ale_php_phpcs_standard='phpcs.xml.dist'
+let g:ale_fixers = {
+\   '*': ['remove_trailing_lines', 'trim_whitespace'],
+\   'php': ['phpcbf', 'php_cs_fixer', 'remove_trailing_lines', 'trim_whitespace'],
+\}
+let g:ale_fix_on_save=1
+
+" syntax enable
+set number
+set cursorline
+set relativenumber
+
+set nowrap
+set scrolloff=5
+set sidescrolloff=10
+
+filetype plugin indent on
+set autoindent
+set tabstop=4
+set shiftwidth=4
+set expandtab
+
+set wildmenu
+set lazyredraw
+set showmatch
+
+set incsearch
+set hlsearch
+
+set foldenable
+set foldlevelstart=3
+
+" Set Theme
+colorscheme snazzy
+let g:lightline = { 'colorscheme': 'snazzy' }
+
+" Key Mappings
+let mapleader=","
+
+"Edit some configuration files
+nnoremap <leader>iv :vsp ~/.config/nvim/init.vim<CR>
+nnoremap <leader>ev :vsp ~/.vimrc<CR>
+nnoremap <leader>ez :vsp ~/.zshrc<CR>
+
+" Stop highlighting after searching
+nnoremap <leader><space> :nohlsearch<CR>
+
+" Open and close folds
+nnoremap <space> za
+
+" Open Gundo.vim (for undo tree traversal)
+nnoremap <leader>u :GundoToggle<CR>
+
+autocmd! bufwritepost .vimrc source %
+autocmd! bufwritepost init.vim source %
