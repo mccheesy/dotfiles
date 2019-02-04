@@ -7,6 +7,7 @@
     "editor.autoIndent": true,
     "editor.autoSurround": "languageDefined",
     "editor.fontFamily": "'Fira Code Light', 'monospace', monospace",
+    "editor.fontLigatures": true,
     "editor.insertSpaces": true,
     "editor.renderLineHighlight": "all",
     "editor.renderWhitespace": "boundary",
