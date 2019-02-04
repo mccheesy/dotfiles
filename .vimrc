@@ -41,8 +41,9 @@ set foldenable
 set foldlevelstart=3
 
 " Set Theme
-colorscheme snazzy
-let g:lightline = { 'colorscheme': 'snazzy' }
+set termguicolors
+colorscheme base16-default-dark
+let g:airline_theme='base16'
 
 " Key Mappings
 let mapleader=","
