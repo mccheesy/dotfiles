@@ -30,6 +30,7 @@
         "**/vendor/*/**": true
     },
     "less.validate": false,
+    "rewrap.autoWrap.enabled": true,
     "scss.validate": false,
     "stylelint.enable": true,
     "workbench.colorTheme": "Spitfire Contrast (rainglow)",
@@ -44,4 +45,5 @@
     "vim.incsearch": true,
     "vim.neovimPath": "nvim",
     "vim.surround": true,
+    "diffEditor.renderSideBySide": false,
 }
