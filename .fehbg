@@ -1,2 +1,11 @@
 #!/bin/sh
-feh --bg-scale '$HOME/Pictures/wallpaper.png' 
+
+WALL=$HOME/Pictures/wallpaper
+
+if [[ -f "$WALL.png" ]]; then
+    WALL+=".png"
+elif [[ -f "$WALL.jpg" ]]; then
+    WALL+=".jpg"
+fi
+
+feh --bg-scale $WALL
