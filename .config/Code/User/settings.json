@@ -38,13 +38,23 @@
     "workbench.startupEditor": "newUntitledFile",
     "vim.autoindent": true,
     "vim.changeWordIncludesWhitespace": true,
+    "vim.enableNeovim": true,
     "vim.handleKeys": {
         "<C-b>": false,
         "<C-w>": false,
     },
     "vim.hlsearch": true,
     "vim.incsearch": true,
-    "vim.neovimPath": "nvim",
+    "vim.leader": ",",
+    "vim.normalModeKeyBindings": [
+        {
+            "before": ["<leader>", "<space>"],
+            "commands": [
+                ":nohl",
+            ]
+        }
+    ],
+    "vim.neovimPath": "/usr/bin/nvim",
     "vim.surround": true,
     "workbench.colorCustomizations": {
         "terminal.background": "#282a36",
