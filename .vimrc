@@ -22,7 +22,11 @@ set number
 set cursorline
 set relativenumber
 
-set nowrap
+set wrap
+set nolist
+set linebreak
+set breakat&vim
+
 set scrolloff=5
 set sidescrolloff=10
 
