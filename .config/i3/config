@@ -184,4 +184,4 @@ exec --no-startup-id xautolock -time 15 -locker blurlock
 
 exec --no-startup-id polybar example
 
-exec --no-startup-id [[ -x $HOME/.fehbg ]] && $HOME/.fehbg
+exec --no-startup-id [[ -x $HOME/.config/i3/wallpaper.sh ]] && $HOME/.config/i3/wallpaper.sh
