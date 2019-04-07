@@ -17,29 +17,29 @@
 ;==========================================================
 
 [colors]
-background = #242a36
+background =     #242a36
 background-alt = #282a36
 ;foreground = ${xrdb:color7:#222}
-foreground = #eff0eb
+foreground =     #eff0eb
 foreground-alt = #fffacd
-primary = #57c7ff
-secondary = #9aedfe
-alert = #ff4c57
+primary =        #57c7ff
+secondary =      #9aedfe
+alert =          #ff4c57
 
 [bar/example]
 ;monitor = ${env:MONITOR:HDMI-1}
-width = 100%
-height = 27
+width =         100%
+height =        27
 ;offset-x = 1%
 ;offset-y = 1%
-radius = 6.0
-fixed-center = false
+radius =        6.0
+fixed-center =  false
 
-background = ${colors.background}
-foreground = ${colors.foreground}
+background =    ${colors.background}
+foreground =    ${colors.foreground}
 
-line-size = 3
-line-color = #f00
+line-size =     3
+line-color =    #f00
 
 border-size = 4
 border-color = #00000000
@@ -56,7 +56,7 @@ font-2 = siji:pixelsize=10;1
 
 modules-left = i3
 modules-center =
-modules-right = backlight-apci pulseaudio wlan battery date powermenu
+modules-right = wlan date backlight battery powermenu
 
 tray-position = right
 tray-padding = 2
@@ -111,35 +111,44 @@ label-unmounted-foreground = ${colors.foreground-alt}
 type = internal/i3
 format = <label-state> <label-mode>
 index-sort = true
+enable-click = true
+enable-scroll = false
 wrapping-scroll = false
 
 ; Only show workspaces on the same output as the bar
 ;pin-workspaces = true
 
 label-mode-padding = 2
-label-mode-foreground = #000
-label-mode-background = ${colors.primary}
+label-mode-background = ${colors.background}
+label-mode-foreground = ${colors.background-alt}
 
 ; focused = Active workspace on focused monitor
 label-focused = %index%
-label-focused-background = ${module/bspwm.label-focused-background}
-label-focused-underline = ${module/bspwm.label-focused-underline}
-label-focused-padding = ${module/bspwm.label-focused-padding}
+label-focused-background = ${colors.background}
+label-focused-foreground = ${colors.foreground}
+label-focused-underline = ${colors.primary}
+label-focused-padding = 1
 
 ; unfocused = Inactive workspace on any monitor
 label-unfocused = %index%
-label-unfocused-padding = ${module/bspwm.label-occupied-padding}
+label-unfocused-background = ${colors.background}
+label-unfocused-foreground = ${colors.foreground}
+label-unfocused-underline = ${colors.background}
+label-unfocused-padding = 1
 
 ; visible = Active workspace on unfocused monitor
 label-visible = %index%
-label-visible-background = ${self.label-focused-background}
-label-visible-underline = ${self.label-focused-underline}
-label-visible-padding = ${self.label-focused-padding}
+label-visible-background = ${colors.background}
+label-visible-foreground = ${colors.foreground}
+label-visible-underline = ${colors.background}
+label-visible-padding = 1
 
 ; urgent = Workspace with urgency hint set
 label-urgent = %index%
-label-urgent-background = ${module/bspwm.label-urgent-background}
-label-urgent-padding = ${module/bspwm.label-urgent-padding}
+label-urgent-background = ${colors.background}
+label-urgent-foreground = $[colors.alert}
+label-urgent-underline = ${colors.alert}
+label-urgent-padding = 1
 
 ; Separator in between workspaces
 ; label-separator = |
@@ -158,13 +167,14 @@ icon-next = 
 label-song-maxlen = 25
 label-song-ellipsis = true
 
-[module/xbacklight]
-type = internal/xbacklight
+[module/backlight]
+type = internal/backlight
+card = intel_backlight
 
 format = <label> <bar>
-label = BL
+label =
 
-bar-width = 10
+bar-width = 5
 bar-indicator = |
 bar-indicator-foreground = #fff
 bar-indicator-font = 2
@@ -174,11 +184,9 @@ bar-fill-foreground = #9f78e1
 bar-empty = ─
 bar-empty-font = 2
 bar-empty-foreground = ${colors.foreground-alt}
-
-[module/backlight-acpi]
-inherit = module/xbacklight
-type = internal/backlight
-card = intel_backlight
+bar-indicator-underline = ${colors.alert}
+bar-empty-underline = ${colors.alert}
+bar-fill-underline = ${colors.alert}
 
 [module/wlan]
 type = internal/network
@@ -291,7 +299,7 @@ bar-volume-empty-foreground = ${colors.foreground-alt}
 
 [module/battery]
 type = internal/battery
-battery = BAT1
+battery = BAT0
 adapter = AC
 full-at = 98
 
@@ -329,11 +337,11 @@ expand-right = true
 
 format-spacing = 1
 
-label-open = 
-label-open-foreground = ${colors.secondary}
-label-close =  cancel
-label-close-foreground = ${colors.secondary}
-label-separator = |
+label-open =                 power
+label-open-foreground =      ${colors.secondary}
+label-close =                cancel
+label-close-foreground =     ${colors.secondary}
+label-separator =            |
 label-separator-foreground = ${colors.foreground-alt}
 
 menu-0-0 = reboot
@@ -341,15 +349,15 @@ menu-0-0-exec = menu-open-1
 menu-0-1 = power off
 menu-0-1-exec = menu-open-2
 
-menu-1-0 = cancel
-menu-1-0-exec = menu-open-0
-menu-1-1 = reboot
-menu-1-1-exec = sudo reboot
+menu-1-0 = reboot
+menu-1-0-exec = sudo reboot
+menu-1-1 = cancel
+menu-1-1-exec = menu-open-0
 
-menu-2-0 = power off
-menu-2-0-exec = sudo poweroff
-menu-2-1 = cancel
-menu-2-1-exec = menu-open-0
+menu-2-0 = cancel
+menu-2-0-exec = menu-open-0
+menu-2-1 = power off
+menu-2-1-exec = sudo poweroff
 
 [settings]
 screenchange-reload = true
