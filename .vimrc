@@ -32,8 +32,8 @@ set sidescrolloff=10
 
 filetype plugin indent on
 set autoindent
-set tabstop=4
-set shiftwidth=4
+set tabstop=2
+set shiftwidth=2
 set expandtab
 
 set wildmenu
@@ -48,8 +48,13 @@ set foldlevelstart=3
 
 " Set Theme
 set termguicolors
-colorscheme snazzy
-let g:lightline = { 'colorscheme': 'snazzy' }
+set background=light
+colorscheme paramount
+" let g:lightline = { 'colorscheme': 'snazzy' }
+highlight Normal guibg=NONE ctermbg=NONE
+highlight Cursorline guibg=NONE ctermbg=NONE
+highlight LineNr guibg=NONE ctermbg=NONE
+highlight SignColumn guibg=NONE ctermbg=NONE
 
 " Key Mappings
 let mapleader=","

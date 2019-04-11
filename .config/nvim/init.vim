@@ -5,13 +5,14 @@ if empty(glob('~/.config/nvim/autoload/plug.vim'))
 endif
 
 call plug#begin('~/.config/nvim/plugged')
-    Plug 'connorholyday/vim-snazzy'
+    Plug 'editorconfig/editorconfig'
     Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
     Plug 'junegunn/fzf.vim'
     Plug 'junegunn/goyo.vim'
     Plug 'itchyny/lightline.vim'
     Plug 'junegunn/limelight.vim'
     Plug 'sjl/gundo.vim'
+    Plug 'owickstrom/vim-colors-paramount'
     Plug 'tpope/vim-sensible'
     Plug 'w0rp/ale'
 call plug#end()
