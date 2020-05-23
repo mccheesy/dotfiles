@@ -32,8 +32,8 @@ set sidescrolloff=10
 
 filetype plugin indent on
 set autoindent
-set tabstop=2
-set shiftwidth=2
+set tabstop=4
+set shiftwidth=4
 set expandtab
 
 set wildmenu
@@ -48,8 +48,8 @@ set foldlevelstart=3
 
 " Set Theme
 set termguicolors
-set background=light
-colorscheme paramount
+set background=dark
+colorscheme snazzy
 " let g:lightline = { 'colorscheme': 'snazzy' }
 highlight Normal guibg=NONE ctermbg=NONE
 highlight Cursorline guibg=NONE ctermbg=NONE
@@ -58,6 +58,9 @@ highlight SignColumn guibg=NONE ctermbg=NONE
 
 " Key Mappings
 let mapleader=","
+
+let g:netrw_banner=0
+let g:netrw_browse_split=4
 
 "Edit some configuration files
 nnoremap <leader>iv :vsp ~/.config/nvim/init.vim<CR>

@@ -74,6 +74,10 @@ alias     fetch="git fetch --all"
 alias       nah="git reset --hard;git clean -df;"
 alias      tree="git log --oneline --decorate --graph --all"
 
+function gswitch() {
+    git checkout $(git branch | grep $1);
+}
+
 # laravel/artisan
 function art() {
     if [ -f bin/artisan ]; then
