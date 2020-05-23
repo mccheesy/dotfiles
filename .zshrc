@@ -1,4 +1,4 @@
-export PATH=$HOME/.local/bin:$HOME/.config/composer/vendor/bin:/usr/local/bin:/snap/bin:$PATH
+export PATH=$HOME/go/bin:$HOME/.local/bin:$HOME/.config/composer/vendor/bin:/usr/local/bin:/snap/bin:$PATH
 export ZSH=$HOME/.oh-my-zsh
 
 plugins=(
