@@ -12,9 +12,7 @@ call plug#begin('~/.config/nvim/plugged')
     Plug 'junegunn/goyo.vim'
     Plug 'itchyny/lightline.vim'
     Plug 'junegunn/limelight.vim'
-    Plug 'sjl/gundo.vim'
     Plug 'tpope/vim-sensible'
-    Plug 'w0rp/ale'
 call plug#end()
 
 source ~/.vimrc

@@ -59,6 +59,9 @@ highlight SignColumn guibg=NONE ctermbg=NONE
 " Key Mappings
 let mapleader=","
 
+let g:netrw_banner=0
+let g:netrw_browse_split=4
+
 "Edit some configuration files
 nnoremap <leader>iv :vsp ~/.config/nvim/init.vim<CR>
 nnoremap <leader>ev :vsp ~/.vimrc<CR>
