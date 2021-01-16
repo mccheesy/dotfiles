@@ -4,11 +4,11 @@
     "diffEditor.renderSideBySide": false,
     "editor.autoClosingBrackets": "languageDefined",
     "editor.autoClosingQuotes": "languageDefined",
-    "editor.autoIndent": true,
+    "editor.autoIndent": "advanced",
     "editor.autoSurround": "languageDefined",
-    "editor.fontFamily": "'DejaVu Sans Mono', 'monospace', monospace",
+    "editor.fontFamily": "'Fantasque Sans Mono', 'monospace', monospace",
     "editor.fontLigatures": true,
-    "editor.fontSize": 12,
+    "editor.fontSize": 15,
     "editor.insertSpaces": true,
     "editor.lineNumbers": "relative",
     "editor.renderLineHighlight": "all",
@@ -31,10 +31,9 @@
         "**/vendor/*/**": true
     },
     "less.validate": false,
-    "rewrap.autoWrap.enabled": true,
+    "rewrap.autoWrap.enabled": false,
     "scss.validate": false,
     "stylelint.enable": true,
-    "workbench.colorTheme": "Frantic Contrast (rainglow)",
     "workbench.startupEditor": "newUntitledFile",
     "vim.autoindent": true,
     "vim.changeWordIncludesWhitespace": true,
@@ -75,5 +74,8 @@
         "terminal.ansiBrightMagenta": "#ff6ac1",
         "terminal.ansiBrightCyan": "#9aedfe",
         "terminal.ansiBrightWhite": "#eff0eb"
-    }
+    },
+    "workbench.colorTheme": "Solarized Dark",
+    "workbench.sideBar.location": "right",
+    "workbench.activityBar.visible": false
 }

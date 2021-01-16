@@ -131,3 +131,10 @@ function pug() {
         phpunit --group "$@"
     fi
 }
+
+alias dcb="docker-compose up -d --build"
+alias dcd="docker-compose down"
+alias dce="docker-compose exec"
+alias dcl="docker-compose logs"
+alias dcp="docker-compose ps"
+alias dcu="docker-compose up -d"
