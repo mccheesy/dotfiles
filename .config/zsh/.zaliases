@@ -10,6 +10,19 @@ alias     fight="echo '(ง'̀-'́)ง' | xclip -selection clipboard"
 alias     octal="stat -f '%A %a %N'"
 alias      dots="/usr/bin/git --git-dir=$HOME/.config/dots/ --work-tree=$HOME"
 
+# Launch .code-workspace if exists
+function co() {
+    setopt nullglob
+    local files
+    files=($PWD/*.code-workspace)
+    workspace="${files[0]-${files}}"
+    if [[ -f "$workspace" ]]; then
+        code "$workspace"
+    else
+        code .
+    fi
+}
+
 # Vim aliases
 alias        vi="nvim"
 function     vf() {
