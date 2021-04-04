@@ -8,7 +8,7 @@ alias   "time?"="date +\"%I:%M\""
 alias     shrug="echo '¯\_(ツ)_/¯' | xclip -selection clipboard"
 alias     fight="echo '(ง'̀-'́)ง' | xclip -selection clipboard"
 alias     octal="stat -f '%A %a %N'"
-alias      dots="/usr/bin/git --git-dir=$HOME/.dots/ --work-tree=$HOME"
+alias      dots="/usr/bin/git --git-dir=$HOME/.config/dots/ --work-tree=$HOME"
 
 # Vim aliases
 alias        vi="nvim"
@@ -28,51 +28,19 @@ alias    ":wq!"="exit"
 alias     ":wq"="exit"
 alias      "wq"="exit"
 
+# docker aliases
+alias dcd="docker-compose down"
+alias dce="docker-compose exec"
+alias dcl="docker-compose logs"
+alias dcp="docker-compose ps"
+alias dcr="docker-compose run"
+alias dcu="docker-compose up -d"
+
 # git aliases
-alias        ga="git add"
-alias       gaa="git add ."
-alias       gcm="git commit -m"
-alias       gcp="git cherry-pick"
-alias        gd="git diff"
-alias      gdca="git diff --cached"
-alias       gdt="git diff-tree --no-commit-id --name-only -r"
-alias        gf="git fetch"
-alias       gfa="git fetch --all --prune"
-alias       gfo="git fetch origin"
-alias       gfs="git fetch && git status"
-alias       ggf="git push --force origin $(git_current_branch)"
-
-alias       glg="git log --stat --color"
-alias      glgg="git log --graph --color"
-alias     glgga="git log --graph --decorate --all"
-alias      glgp="git log --stat --color -p"
-alias       glo="git log --oneline --decorate --color"
-alias      glog="git log --oneline --decorate --color --graph"
-alias       lol="git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
-alias      lola="git log --graph --decorate --pretty=oneline --abbrev-commit --all"
-
-alias        gm="git merge"
-alias        gp="git push"
-alias       gpd="git push --dry-run"
-alias       grb="git rebase"
-alias      grba="git rebase --abort"
-alias      grbc="git rebase --continue"
-alias      grbi="git rebase -i"
-alias      grbm="git rebase master"
-alias      grbs="git rebase --skip"
-
-alias       grh="git reset HEAD"
-alias      grhh="git reset HEAD --hard"
-
-alias        gs="git status"
-alias       gsb="git status -sb"
-
-alias  checkout="git checkout"
-alias      push="git push"
-alias    branch="git branch --list"
-alias     fetch="git fetch --all"
-alias       nah="git reset --hard;git clean -df;"
-alias      tree="git log --oneline --decorate --graph --all"
+alias   ds="dots status"
+alias   gs="git status"
+alias  nah="git reset --hard;git clean -df;"
+alias tree="git log --oneline --decorate --graph --all"
 
 function gswitch() {
     git checkout $(git branch | grep $1);

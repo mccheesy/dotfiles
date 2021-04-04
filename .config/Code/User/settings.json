@@ -34,27 +34,27 @@
     "rewrap.autoWrap.enabled": false,
     "scss.validate": false,
     "stylelint.enable": true,
-    "workbench.startupEditor": "newUntitledFile",
     "vim.autoindent": true,
     "vim.changeWordIncludesWhitespace": true,
     "vim.enableNeovim": true,
     "vim.handleKeys": {
         "<C-b>": false,
-        "<C-w>": false,
+        "<C-w>": false
     },
     "vim.hlsearch": true,
     "vim.incsearch": true,
     "vim.leader": ",",
+    "vim.neovimPath": "/usr/bin/nvim",
     "vim.normalModeKeyBindings": [
         {
             "before": ["<leader>", "<space>"],
             "commands": [
-                ":nohl",
+                ":nohl"
             ]
         }
     ],
-    "vim.neovimPath": "/usr/bin/nvim",
     "vim.surround": true,
+    "workbench.activityBar.visible": false,
     "workbench.colorCustomizations": {
         "terminal.background": "#282a36",
         "terminal.foreground": "#eff0eb",
@@ -75,7 +75,7 @@
         "terminal.ansiBrightCyan": "#9aedfe",
         "terminal.ansiBrightWhite": "#eff0eb"
     },
-    "workbench.colorTheme": "Solarized Dark",
+    "workbench.colorTheme": "Gruvbox Dark (Medium)",
     "workbench.sideBar.location": "right",
-    "workbench.activityBar.visible": false
+    "workbench.startupEditor": "newUntitledFile"
 }
