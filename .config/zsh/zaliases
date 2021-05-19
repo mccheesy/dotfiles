@@ -1,0 +1,35 @@
+# Personal aliases
+alias   ls="ls -h --color=auto"
+alias dots="/usr/bin/git --git-dir=$HOME/.config/dots/ --work-tree=$HOME"
+alias "dots diff"="/usr/bin/git --git-dir=$HOME/.config/dots --work-tree=$HOME diff"
+
+# Vim aliases
+alias vi="nvim"
+function vf() {
+  local files=()
+  local cmd="${FZF_CTRL_T_COMMAND:-"command find -L . -mindepth 1 \\( -path '*/\\.*' -o -fstype 'sysfs' -o -fstype 'devfs' -o -fstype 'devtmpfs' -o -fstype 'proc' \\) -prune \
+    -o -type f -print \
+    -o -type d -print \
+    -o -type l -print 2> /dev/null | cut -b3-"}"
+  setopt localoptions pipefail no_aliases 2> /dev/null
+  local item
+  eval "$cmd" | FZF_DEFAULT_OPTS="--height ${FZF_TMUX_HEIGHT:-40%} --reverse --bind=ctrl-z:ignore $FZF_DEFAULT_OPTS $FZF_CTRL_T_OPTS" $(__fzfcmd) -m "$@" | while read item; do
+      files+=("${(q)item}")
+  done
+  [[ -n $files ]] && vi -- $files
+}
+
+# docker aliases
+alias dcd="docker-compose down"
+alias dce="docker-compose exec"
+alias dcl="docker-compose logs"
+alias dcp="docker-compose ps"
+alias dcr="docker-compose run"
+alias dcu="docker-compose up -d"
+
+# git aliases
+alias  ds="dots status"
+alias  gs="git status"
+alias nah="git reset --hard; git clean -df;"
+alias glo="git log --oneline --decorate --graph --all"
+

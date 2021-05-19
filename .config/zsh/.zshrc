@@ -36,16 +36,24 @@ export LANG=en_US.UTF-8
 export EDITOR="nvim"
 
 # Keybinds
-bindkey '[A' history-substring-search-up
-bindkey '[B' history-substring-search-down
-bindkey -M vicmd 'k' history-substring-search-up
-bindkey -M vicmd 'j' history-substring-search-down
+bindkey "[A" history-substring-search-up
+bindkey "[B" history-substring-search-down
+bindkey "[1;5D" backward-word
+bindkey "[1;5C" forward-word
+bindkey -M vicmd "k" history-substring-search-up
+bindkey -M vicmd "j" history-substring-search-down
 
-# Path expansion
-export PATH=$HOME/go/bin:$HOME/.local/bin:$HOME/.config/composer/vendor/bin:/usr/local/bin:/snap/bin:$PATH
+path=(
+    "$PATH"
+    $HOME/go/bin
+    $HOME/.local/bin
+    $HOME/.config/composer/vendor/bin
+    /usr/local/bin:/snap/bin
+)
 export N_PREFIX="$HOME/.local/n"; [[ :$PATH: == *":$N_PREFIX/bin:"* ]] || PATH+=":$N_PREFIX/bin"  # Added by n-install (see http://git.io/n-install-repo).
 
-source ~/.config/zsh/.zaliases
+source ~/.config/zsh/zaliases
 
 # To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
 [[ ! -f ~/.config/zsh/.p10k.zsh ]] || source ~/.config/zsh/.p10k.zsh
+
