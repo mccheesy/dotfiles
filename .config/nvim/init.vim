@@ -6,18 +6,25 @@ endif
 
 call plug#begin('~/.config/nvim/plugged')
     Plug 'editorconfig/editorconfig'
-    Plug 'itchyny/lightline.vim'
-    Plug 'kabouzeid/nvim-lspinstall'
-    Plug 'mbbill/undotree'
     Plug 'gruvbox-community/gruvbox'
+    Plug 'itchyny/lightline.vim'
+    Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
+    Plug 'kabouzeid/nvim-lspinstall'
+    Plug 'leafOfTree/vim-svelte-plugin'
+    Plug 'mbbill/undotree'
     Plug 'neovim/nvim-lspconfig'
-    Plug 'nvim-lua/popup.nvim'
     Plug 'nvim-lua/plenary.nvim'
-    Plug 'nvim-telescope/telescope.nvim'
+    Plug 'nvim-lua/popup.nvim'
     Plug 'nvim-telescope/telescope-fzy-native.nvim'
+    Plug 'nvim-telescope/telescope.nvim'
     Plug 'nvim-treesitter/nvim-treesitter'
     Plug 'tpope/vim-fugitive'
     Plug 'tpope/vim-sensible'
 call plug#end()
 
+lua <<EOF
+require'lspconfig'.svelte.setup{}
+EOF
+
 source $HOME/.config/vim/vimrc
+
