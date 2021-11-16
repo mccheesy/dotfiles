@@ -20,25 +20,6 @@ alias dcu="docker-compose up -d"
 
 # Vim aliases
 alias vi="nvim"
-function vf() {
-    files=(${(f)"$(locate -Ai -0 $@ | grep -z -vE '~$' | fzf --read0 -0 -i -m)"})
-
-    if [[ -n $files ]]; then
-        vi -- $files
-        print -l $files[1]
-    fi
-#     local files=()
-#     local cmd="${FZF_CTRL_T_COMMAND:-"command find -L . -mindepth 1 \\( -path '*/\\.*' -o -fstype 'sysfs' -o -fstype 'devfs' -o -fstype 'devtmpfs' -o -fstype 'proc' \\) -prune \
-#         -o -type f -print \
-#         -o -type d -print \
-#         -o -type l -print 2> /dev/null | cut -b3-"}"
-#     setopt localoptions pipefail no_aliases 2> /dev/null
-#     local item
-#     eval "$cmd" | FZF_DEFAULT_OPTS="--height ${FZF_TMUX_HEIGHT:-40%} --reverse --bind=ctrl-z:ignore $FZF_DEFAULT_OPTS $FZF_CTRL_T_OPTS" $(__fzfcmd) -m "$@" | while read item; do
-#         files+=("${(q)item}")
-#     done
-#     [[ -n $files ]] && vi -- $files
-}
 
 # Launch .code-workspace if exists
 function co() {

@@ -5,11 +5,11 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-ZPLUG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}/zplug"
+ZPLUG_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zplug"
 
-source ~/.local/zplug/init.zsh
+source $ZPLUG_HOME/init.zsh
 
-zplug "junegunn/fzf", as:command, hook-build:"./install --bin", use:"bin/{fzf-tmux,fzf}"
+zplug "junegunn/fzf", as:command, hook-build:"./install --bin --xdg --no-bash --no-fish", use:"bin/{fzf-tmux,fzf}"
 zplug "romkatv/powerlevel10k", as:theme, depth:1
 zplug "wfxr/forgit"
 zplug "zplug/zplug", hook-build:"zplug --self-manage"
@@ -27,8 +27,6 @@ else
 fi
 
 # fzf
-source $ZPLUG_HOME/repos/junegunn/fzf/shell/key-bindings.zsh
-source $ZPLUG_HOME/repos/junegunn/fzf/shell/completion.zsh
 [ -f ~/.config/zsh/.fzf.zsh ] && source ~/.config/zsh/.fzf.zsh
 
 # User configuration
@@ -47,10 +45,12 @@ path=(
     "$PATH"
     $HOME/go/bin
     $HOME/.local/bin
+    $HOME/.local/zplug/repos/junegunn/fzf/bin
     $HOME/.config/composer/vendor/bin
-    /usr/local/bin:/snap/bin
+    /usr/local/bin
+    /snap/bin
 )
-export N_PREFIX="$HOME/.local/n"; [[ :$PATH: == *":$N_PREFIX/bin:"* ]] || PATH+=":$N_PREFIX/bin"  # Added by n-install (see http://git.io/n-install-repo).
+export N_PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/n"; [[ :$PATH: == *":$N_PREFIX/bin:"* ]] || PATH+=":$N_PREFIX/bin"  # Added by n-install (see http://git.io/n-install-repo).
 
 source ~/.config/zsh/zaliases
 
