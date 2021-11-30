@@ -6,3 +6,5 @@
 	defaultBranch = trunk
 [alias]
 	amend = commit --amend --no-edit
+[pull]
+	rebase = true
