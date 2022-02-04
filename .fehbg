@@ -1,0 +1,2 @@
+#!/bin/sh
+feh --no-fehbg --bg-fill '/home/mccheesy/Wallpapers/pop-gruvbox-5120.png' 
