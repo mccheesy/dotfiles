@@ -6,9 +6,10 @@
     "editor.autoClosingQuotes": "languageDefined",
     "editor.autoIndent": "advanced",
     "editor.autoSurround": "languageDefined",
-    "editor.fontFamily": "'Fantasque Sans Mono', 'monospace', monospace",
+    "editor.foldingStrategy": "indentation",
+    "editor.fontFamily": "'SauceCodePro Nerd Font Mono', 'monospace', monospace",
     "editor.fontLigatures": true,
-    "editor.fontSize": 15,
+    "editor.fontSize": 12,
     "editor.insertSpaces": true,
     "editor.lineNumbers": "relative",
     "editor.renderLineHighlight": "all",
@@ -22,6 +23,8 @@
         "javascript",
         "vue"
     ],
+    "explorer.confirmDragAndDrop": false,
+    "explorer.openEditors.visible": 0,
     "files.watcherExclude": {
         "**/.git/objects/**": true,
         "**/.git/subtree-cache/**": true,
@@ -34,16 +37,18 @@
     "rewrap.autoWrap.enabled": false,
     "scss.validate": false,
     "stylelint.enable": true,
+    "typescript.tsserver.log": "verbose",
     "vim.autoindent": true,
     "vim.changeWordIncludesWhitespace": true,
     "vim.enableNeovim": true,
+    "vim.foldfix": true,
     "vim.handleKeys": {
         "<C-b>": false,
-        "<C-w>": false
+        "<C-w>": true,
     },
     "vim.hlsearch": true,
     "vim.incsearch": true,
-    "vim.leader": ",",
+    "vim.leader": "<space>",
     "vim.neovimPath": "/usr/bin/nvim",
     "vim.normalModeKeyBindings": [
         {
@@ -54,28 +59,12 @@
         }
     ],
     "vim.surround": true,
+    "vim.useSystemClipboard": true,
     "workbench.activityBar.visible": false,
-    "workbench.colorCustomizations": {
-        "terminal.background": "#282a36",
-        "terminal.foreground": "#eff0eb",
-        "terminal.ansiBlack": "#282a36",
-        "terminal.ansiRed": "#ff5c57",
-        "terminal.ansiGreen": "#5af78e",
-        "terminal.ansiYellow": "#f3f99d",
-        "terminal.ansiBlue": "#57c7ff",
-        "terminal.ansiMagenta": "#ff6ac1",
-        "terminal.ansiCyan": "#9aedfe",
-        "terminal.ansiWhite": "#f1f1f0",
-        "terminal.ansiBrightBlack": "#686868",
-        "terminal.ansiBrightRed": "#ff5c57",
-        "terminal.ansiBrightGreen": "#5af78e",
-        "terminal.ansiBrightYellow": "#f3f99d",
-        "terminal.ansiBrightBlue": "#57c7ff",
-        "terminal.ansiBrightMagenta": "#ff6ac1",
-        "terminal.ansiBrightCyan": "#9aedfe",
-        "terminal.ansiBrightWhite": "#eff0eb"
-    },
-    "workbench.colorTheme": "Gruvbox Dark (Medium)",
+    "workbench.colorTheme": "Gruvbox Dark Hard",
+    "workbench.editor.enablePreview": false,
+    "workbench.editor.enablePreviewFromQuickOpen": false,
+    "workbench.editor.showTabs": false,
     "workbench.sideBar.location": "right",
-    "workbench.startupEditor": "newUntitledFile"
+    "workbench.startupEditor": "newUntitledFile",
 }

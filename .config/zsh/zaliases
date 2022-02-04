@@ -2,12 +2,21 @@
 alias   ls="ls -h --color=auto"
 alias dots="/usr/bin/git --git-dir=$HOME/.config/dots/ --work-tree=$HOME"
 alias "dots diff"="/usr/bin/git --git-dir=$HOME/.config/dots --work-tree=$HOME diff"
+alias  cat="batcat"
+alias icat="kitty +kitten icat"
 
 # git aliases
 alias  ds="dots status"
 alias  gs="git status"
 alias nah="git reset --hard; git clean -df;"
 alias glo="git log --oneline --decorate --graph --all"
+function git_cleanup() {
+  if [ "$#" -ne 1 ]; then
+    echo "You must provide the name of the branch to compare against"
+    exit 1
+  fi
+  git branch --merged ${1-develop} | grep -v \"(^\*|master|develop)\" | xargs -r git branch -d
+}
 
 # docker aliases
 alias dcb="docker-compose up -d --build"
@@ -18,8 +27,26 @@ alias dcp="docker-compose ps"
 alias dcr="docker-compose run"
 alias dcu="docker-compose up -d"
 
+alias python="python3"
+alias pip="pip3"
+
 # Vim aliases
 alias vi="nvim"
+# vf - fuzzy open with vim from anywhere
+# ex: vf word1 word2 ... (even part of a file name)
+# zsh autoload function
+vf() {
+  local files
+
+  files=$(fzf)
+
+  if [[ -n $files ]]; then
+     nvim -- $files
+     print -l $files[1]
+  fi
+}
+zle -N vf
+bindkey '' vf
 
 # Launch .code-workspace if exists
 function co() {
@@ -34,3 +61,8 @@ function co() {
     fi
 }
 
+function colors() {
+    color_vars=$($HOME/.config/kitty/autocolors $1)
+# Eval ensures that proper env variables are loaded in real time
+    eval $(color_vars)
+}

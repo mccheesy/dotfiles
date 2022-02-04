@@ -4,13 +4,19 @@ export KEYTIMEOUT=1
 
 bindkey "^k" history-substring-search-up
 bindkey "^j" history-substring-search-down
+
+bindkey "^h" backward-word
+bindkey "^l" forward-word
+bindkey "[1;5D" backward-word
+bindkey "[1;5C" forward-word
+bindkey -M vicmd "[1;5D" backward-word
+bindkey -M vicmd "[1;5C" foreward-word
+
 bindkey -M vicmd 'k' history-substring-search-up
 bindkey -M vicmd 'j' history-substring-search-down
 bindkey -M vicmd "[A" history-substring-search-up
 bindkey -M vicmd "[B" history-substring-search-down
 
-bindkey "^h" backward-word
-bindkey "^l" forward-word
 bindkey -M menuselect 'h' vi-backward-char
 bindkey -M menuselect 'k' vi-up-line-or-history
 bindkey -M menuselect 'l' vi-forward-char

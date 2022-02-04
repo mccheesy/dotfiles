@@ -5,6 +5,9 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# eval "$(dircolors -b ${XDG_CONFIG_HOME:-$HOME/.config}/.dircolors)"
+
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export ZSH_HOME="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
 
 ZPLUG_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zplug"
@@ -21,21 +24,23 @@ zplug load
 # fzf
 [ -f "${ZSH_HOME}/.fzf.zsh" ] && source "${ZSH_HOME}/.fzf.zsh"
 
+# Path
+PATH+=":$HOME/go/bin"
+PATH+=":$HOME/.local/bin"
+PATH+=":$HOME/.local/zplug/repos/junegunn/fzf/bin"
+PATH+=":$HOME/.config/composer/vendor/bin"
+PATH+=":/usr/local/bin"
+PATH+=":/snap/bin"
+
+export N_PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}"
+[[ :$PATH: == *":$N_PREFIX/bin:"* ]] || PATH+=":$N_PREFIX/bin" # Added by n-install (see http://git.io/n-install-repo).
+
 # User configuration
 export LANG=en_US.UTF-8
 export EDITOR="nvim"
-
-# ===== Path
-path=(
-    "$PATH"
-    $HOME/go/bin
-    $HOME/.local/bin
-    $HOME/.local/zplug/repos/junegunn/fzf/bin
-    $HOME/.config/composer/vendor/bin
-    /usr/local/bin
-    /snap/bin
-)
-export N_PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}/n"; [[ :$PATH: == *":$N_PREFIX/bin:"* ]] || PATH+=":$N_PREFIX/bin"  # Added by n-install (see http://git.io/n-install-repo).
+export MANPAGER="sh -c 'col -bx | batcat -l man -p'"
+export NVIM_COLORSCHEME="gruvbox"
+export NVIM_COLORSCHEME_BG="dark"
 
 HISTSIZE=10000
 SAVEHIST=9000
@@ -49,4 +54,3 @@ source "$ZSH_HOME/zaliases"
 
 # To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
 [[ ! -f $ZSH_HOME/.p10k.zsh ]] || source $ZSH_HOME/.p10k.zsh
-
