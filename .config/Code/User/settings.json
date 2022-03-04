@@ -67,4 +67,12 @@
     "workbench.editor.showTabs": false,
     "workbench.sideBar.location": "right",
     "workbench.startupEditor": "newUntitledFile",
+    "[php]": {
+        "editor.defaultFormatter": "junstyle.php-cs-fixer"
+    },
+    "php-cs-fixer.config": ".php-cs-fixer.php;.php-cs-fixer.dist.php;.php_cs;.php_cs.dist",
+    "php-cs-fixer.executablePath": "${extensionPath}/php-cs-fixer.phar",
+    "php-cs-fixer.lastDownload": 1646058486366,
+    "php-cs-fixer.allowRisky": true,
+    "php-cs-fixer.onsave": true,
 }

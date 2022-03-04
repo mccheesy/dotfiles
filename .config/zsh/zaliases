@@ -7,9 +7,12 @@ alias icat="kitty +kitten icat"
 
 # git aliases
 alias  ds="dots status"
+alias  gc="git checkout"
 alias  gs="git status"
 alias nah="git reset --hard; git clean -df;"
+alias gfp="git push --force-with-lease"
 alias glo="git log --oneline --decorate --graph --all"
+alias  gt="git tag"
 function git_cleanup() {
   if [ "$#" -ne 1 ]; then
     echo "You must provide the name of the branch to compare against"
