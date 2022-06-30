@@ -1,43 +1,196 @@
 {
-    "breadcrumbs.enabled": true,
-    "css.validate": false,
+    /**
+     * Better Defaults
+     */
+    "diffEditor.ignoreTrimWhitespace": false,
     "diffEditor.renderSideBySide": false,
+    "editor.copyWithSyntaxHighlighting": false,
+    "editor.detectIndentation": false,
+    "editor.emptySelectionClipboard": false,
+    "editor.multiCursorModifier": "ctrlCmd",
+    "editor.snippetSuggestions": "top",
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.trimTrailingWhitespace": true,
+
+    // "files.watcherExclude": {
+    //     "**/.git/objects/**": true,
+    //     "**/.git/subtree-cache/**": true,
+    //     "**/node_modules": true,
+    //     "**/node_modules/*/**": true,
+    //     "**/vendor": true,
+    //     "**/vendor/*/**": true
+    // },
+
+    "window.newWindowDimensions": "inherit",
+    "workbench.editor.enablePreview": false,
+
+    /**
+     * Hide Everything
+     */
+    // "editor.lineNumbers": "off",
+    "editor.guides.indentation": false,
+    "editor.lineNumbers": "relative",
+    "editor.minimap.enabled": false,
+    "explorer.openEditors.visible": 0,
+    "workbench.editor.showTabs": false,
+    "workbench.sideBar.location": "right",
+    "workbench.statusBar.visible": true, // visible for VIM mode/commands
+
+    /**
+     * Window Settings
+     */
+    // Note for Windows users:
+    // Unfortunately, "Full-bleed" isn't possible in Windows.
+    // The best you can do is use the native "Windows" window
+    // style and add these CSS selectors to clean it up further.
+    "window.menuBarVisibility": "toggle",
+    "customizeUI.stylesheet": {
+        ".editor .title": "background: transparent !important;",
+        ".editor .title .label-container": "visibility: hidden;",
+        // Hide top-right buttons
+        ".editor .title .actions-container .action-item a": "visibility: hidden;",
+        // Show top-right "settings goto icon"
+        ".editor .title .actions-container .action-item a[title=\"Open Settings (UI)\"]": "visibility: initial;",
+        ".editor .title .actions-container .action-item a[title=\"Open Settings (JSON)\"]": "visibility: initial;",
+        // Make it the "right-most" icon.
+        ".editor .title .actions-container": "flex-direction: row-reverse;",
+        // Only show the scrollbar on hover.
+        ".editor .scrollbar .slider": "visibility: hidden",
+        ".editor .scrollbar:hover .slider": "visibility: initial",
+        // Change cursor color.
+        ".monaco-editor .cursor": "background: linear-gradient(to bottom, #7f00ff, #e100ff) !important; color: #292D3E !important"
+    },
+
+    /**
+     * Silence The Noise
+     */
+    "breadcrumbs.enabled": false,
+    // "editor.codeLens": false,
+    // "editor.colorDecorators": false,
+    "editor.gotoLocation.multipleDeclarations": "goto",
+    "editor.gotoLocation.multipleDefinitions": "goto",
+    "editor.gotoLocation.multipleImplementations": "goto",
+    "editor.gotoLocation.multipleReferences": "goto",
+    "editor.gotoLocation.multipleTypeDefinitions": "goto",
+    "editor.hideCursorInOverviewRuler": true,
+    // "editor.hover.enabled": false,
+    "editor.lightbulb.enabled": false,
+    "editor.matchBrackets": "never",
+    "editor.occurrencesHighlight": false,
+    "editor.overviewRulerBorder": false,
+    "editor.renderControlCharacters": false,
+    "editor.renderLineHighlight": "none",
+    "editor.selectionHighlight": false,
+    // "git.decorations.enabled": false,
+    "problems.decorations.enabled": true,
+    // "scm.diffDecorations": "none",
+    "workbench.editor.enablePreviewFromQuickOpen": false,
+    "workbench.startupEditor": "none",
+    "workbench.tips.enabled": false,
+
+    /**
+     * Typography
+     */
+    "workbench.colorTheme": "Solarized Dark",
+    "editor.fontFamily": "'SauceCodePro Nerd Font Mono', 'monospace', monospace",
+    "editor.fontSize": 16,
+    "editor.lineHeight": 30,
+    "editor.suggestFontSize": 15,
+    "editor.suggestLineHeight": 28,
+    "terminal.integrated.fontSize": 15,
+    "terminal.integrated.lineHeight": 1.5,
+
+    /**
+     * Find
+     */
+    "search.useIgnoreFiles": false,
+    "search.exclude": {
+        // Hide everything in /vendor, except the "laravel" and "livewire" folder.
+        "**/vendor/{[^l],?[^ai]}*": true,
+        // Hide everything in /public, except "index.php"
+        "**/public/{[^i],?[^n]}*": true,
+        "**/node_modules": true,
+        "**/dist": true,
+        "**/_ide_helper.php": true,
+        "**/composer.lock": true,
+        "**/package-lock.json": true,
+        "storage": true,
+        ".phpunit.result.cache": true
+    },
+
+    /**
+     * Code
+     */
+    // Include "-" in word selection.
     "editor.autoClosingBrackets": "languageDefined",
     "editor.autoClosingQuotes": "languageDefined",
     "editor.autoIndent": "advanced",
     "editor.autoSurround": "languageDefined",
     "editor.foldingStrategy": "indentation",
-    "editor.fontFamily": "'SauceCodePro Nerd Font Mono', 'monospace', monospace",
     "editor.fontLigatures": true,
-    "editor.fontSize": 12,
     "editor.insertSpaces": true,
-    "editor.lineNumbers": "relative",
-    "editor.renderLineHighlight": "all",
-    "editor.rulers": [80, 100, 120],
+    "editor.rulers": [100],
     "editor.tabSize": 4,
     "editor.trimAutoWhitespace": true,
     "editor.useTabStops": true,
+    "editor.wordSeparators": "`~!@#%^&*()=+[{]}\\|;:'\",.<>/?",
+    "emmet.excludeLanguages": [
+        "markdown",
+        "php"
+    ],
+    "emmet.includeLanguages": {
+        "blade": "html",
+        "vue-html": "html",
+        "vue": "html"
+    },
+    "files.associations": {
+        ".php_cs": "php",
+        ".php_cs.dist": "php"
+    },
+
+    /**
+     * PHP
+     **/
+
+    /**
+     * PHP CS Fixer
+     */
+    "[php]": {
+        "editor.defaultFormatter": "junstyle.php-cs-fixer"
+    },
+    "php.suggest.basic": false,
+    "php.validate.enable": false,
+    "php-cs-fixer.allowRisky": true,
+    "php-cs-fixer.autoFixByBracket": false,
+    "php-cs-fixer.config": ".php-cs-fixer.php;.php-cs-fixer.dist.php;.php_cs;.php_cs.dist",
+    "php-cs-fixer.executablePath": "${extensionPath}/php-cs-fixer.phar",
+    "php-cs-fixer.lastDownload": 1652446607614,
+    "php-cs-fixer.onsave": true,
+    "php-cs-fixer.rules": "@PSR2",
+    "php-cs-fixer.showOutput": false,
+
+    /**
+     * HTML, CSS
+     */
+    "css.validate": false,
+    "less.validate": false,
+    "scss.validate": false,
+    "stylelint.enable": true,
+
+    /**
+     * Eslint
+     */
     "eslint.validate": [
         "blade",
         "html",
         "javascript",
         "vue"
     ],
-    "explorer.confirmDragAndDrop": false,
-    "explorer.openEditors.visible": 0,
-    "files.watcherExclude": {
-        "**/.git/objects/**": true,
-        "**/.git/subtree-cache/**": true,
-        "**/node_modules": true,
-        "**/node_modules/*/**": true,
-        "**/vendor": true,
-        "**/vendor/*/**": true
-    },
-    "less.validate": false,
-    "rewrap.autoWrap.enabled": false,
-    "scss.validate": false,
-    "stylelint.enable": true,
-    "typescript.tsserver.log": "verbose",
+
+    /**
+     * Vim
+     */
     "vim.autoindent": true,
     "vim.changeWordIncludesWhitespace": true,
     "vim.enableNeovim": true,
@@ -60,19 +213,50 @@
     ],
     "vim.surround": true,
     "vim.useSystemClipboard": true,
-    "workbench.activityBar.visible": false,
-    "workbench.colorTheme": "Gruvbox Dark Hard",
-    "workbench.editor.enablePreview": false,
-    "workbench.editor.enablePreviewFromQuickOpen": false,
-    "workbench.editor.showTabs": false,
-    "workbench.sideBar.location": "right",
-    "workbench.startupEditor": "newUntitledFile",
-    "[php]": {
-        "editor.defaultFormatter": "junstyle.php-cs-fixer"
+
+    /**
+     * Git
+     */
+    "git.allowForcePush": true,
+    "git.allowNoVerifyCommit": true,
+    "git.alwaysShowStagedChangesResourceGroup": true,
+    "git.autoStash": true,
+    "git.autofetch": true,
+    "git.autofetchPeriod": 3600,
+    "git.branchValidationRegex": "^(bug|chore|feat|feature|fix|hotfix)\\/(BIZ|ENG|ES|MKT|PLAT)-\\d+(-[a-zA-Z\\d]+)+$",
+    "git.closeDiffOnOperation": true,
+    "git.commandsToLog": [
+        "commit",
+        "push",
+        "pull",
+        "merge",
+        "rebase"
+    ],
+    "git.rebaseWhenSync": true,
+    "git.useCommitInputAsStashMessage": true,
+    // "gitlens.fileAnnotations.command": "blame",
+    // "gitlens.hovers.changesDiff": "hunk",
+    // "gitlens.blame.ignoreWhitespace": true,
+
+    /**
+     * SplitHTMLAttributes
+     */
+    "splitHTMLAttributes.tabSize": 4,
+    "splitHTMLAttributes.closingBracketOnNewLine": true,
+    "splitHTMLAttributes.sortOrder": [
+        "^v-.*",
+        "^:",
+        "^@",
+        "^.*=\""
+    ],
+
+    /**
+     * Bitbucket, Jira
+     */
+    "yaml.schemas": {
+        "file:///home/mccheesy/.vscode/extensions/atlassian.atlascode-2.10.12/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
     },
-    "php-cs-fixer.config": ".php-cs-fixer.php;.php-cs-fixer.dist.php;.php_cs;.php_cs.dist",
-    "php-cs-fixer.executablePath": "${extensionPath}/php-cs-fixer.phar",
-    "php-cs-fixer.lastDownload": 1646058486366,
-    "php-cs-fixer.allowRisky": true,
-    "php-cs-fixer.onsave": true,
+    "atlascode.bitbucket.enabled": true,
+    "atlascode.jira.enabled": false,
+    "workbench.activityBar.visible": false,
 }

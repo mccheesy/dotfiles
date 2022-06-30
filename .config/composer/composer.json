@@ -1,8 +1,7 @@
 {
-    "require": {
-        "squizlabs/php_codesniffer": "*",
-        "friendsofphp/php-cs-fixer": "^2.13",
-        "laravel/installer": "^2.0",
-        "cpriego/valet-linux": "^2.0"
-    }
+  "require": {
+    "squizlabs/php_codesniffer": "*",
+    "friendsofphp/php-cs-fixer": "^2.13",
+    "insolita/unused-scanner": "^2.0"
+  }
 }

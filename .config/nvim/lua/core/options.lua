@@ -6,9 +6,7 @@ vim.opt.ttimeoutlen = 10
 -----------------------------------------------------------------------------//
 -- Theme {{{1
 -----------------------------------------------------------------------------//
--- vim.cmd("colorscheme " .. as.select_theme(vim.g.code_colorscheme))
-vim.cmd("set background=" .. vim.env.NVIM_COLORSCHEME_BG)
-vim.cmd("colorscheme " .. vim.env.NVIM_COLORSCHEME)
+vim.cmd("colorscheme " .. as.select_theme(vim.g.code_colorscheme))
 -----------------------------------------------------------------------------//
 -- Window splitting and buffers {{{1
 -----------------------------------------------------------------------------//

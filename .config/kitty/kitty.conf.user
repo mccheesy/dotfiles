@@ -28,4 +28,3 @@ copy_on_select clipboard
 open_url_modifiers kitty_mod
 
 map ctrl+alt+enter      launch --cwd=current
-

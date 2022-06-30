@@ -1,5 +1,51 @@
 // Place your key bindings in this file to override the defaults
 [
-    { "key": "cmd+shift+j", "command": "workbench.action.terminal.focusNext" },
-    { "key": "cmd+shift+k", "command": "workbench.action.terminal.focusPrevious" }
+    {
+        "key": "alt+t",
+        "command": "workbench.action.terminal.toggleTerminal"
+    },
+    {
+        "key": "ctrl+k ctrl+k",
+        "command": "toggle",
+        "when": "editorTextFocus",
+        "args": {
+            "id": "fontSize",
+            "value": [
+                {
+                    "editor.fontSize": 16,
+                    "editor.lineHeight": 30,
+                },
+                {
+                    "editor.fontSize": 14,
+                    "editor.lineHeight": 0,
+                },
+            ],
+        },
+    },
+    {
+        "key": "ctrl+k ctrl+p",
+        "command": "toggle",
+        "when": "editorTextFocus",
+        "args": {
+            "id": "decorations",
+            "value": [
+                {
+                    "problems.decorations.enabled": true,
+                },
+                {
+                    "problems.decorations.enabled": false,
+                },
+            ],
+        },
+    },
+    {
+        "key": "ctrl+g ctrl+j",
+        "command": "merge-conflict.next",
+        "when": "editorTextFocus",
+    },
+    {
+        "key": "ctrl+g ctrl+k",
+        "command": "merge-conflict.previous",
+        "when": "editorTextFocus",
+    },
 ]

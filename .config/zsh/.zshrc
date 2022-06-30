@@ -25,12 +25,13 @@ zplug load
 [ -f "${ZSH_HOME}/.fzf.zsh" ] && source "${ZSH_HOME}/.fzf.zsh"
 
 # Path
+PATH+=":/snap/bin"
+PATH+=":/usr/local/bin"
 PATH+=":$HOME/go/bin"
 PATH+=":$HOME/.local/bin"
-PATH+=":$HOME/.local/zplug/repos/junegunn/fzf/bin"
+PATH+=":$ZPLUG_REPOS/junegunn/fzf/bin"
+PATH+=":$ZPLUG_REPOS/wfxr/forgit/bin"
 PATH+=":$HOME/.config/composer/vendor/bin"
-PATH+=":/usr/local/bin"
-PATH+=":/snap/bin"
 
 export N_PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}"
 [[ :$PATH: == *":$N_PREFIX/bin:"* ]] || PATH+=":$N_PREFIX/bin" # Added by n-install (see http://git.io/n-install-repo).
@@ -39,7 +40,7 @@ export N_PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}"
 export LANG=en_US.UTF-8
 export EDITOR="nvim"
 export MANPAGER="sh -c 'col -bx | batcat -l man -p'"
-export NVIM_COLORSCHEME="gruvbox"
+export NVIM_COLORSCHEME="tokyonight"
 export NVIM_COLORSCHEME_BG="dark"
 
 HISTSIZE=10000
@@ -54,3 +55,11 @@ source "$ZSH_HOME/zaliases"
 
 # To customize prompt, run `p10k configure` or edit ~/.config/zsh/.p10k.zsh.
 [[ ! -f $ZSH_HOME/.p10k.zsh ]] || source $ZSH_HOME/.p10k.zsh
+
+function gitChanged {
+    if [[ $# -eq 3 ]]; then
+        git diff --name-only $1..$2 -- | grep "^$3" >/dev/null 2>&1
+    elif [[ $# -eq 4 ]]; then
+        git diff $1..$2 -- $3 | grep $4 >/dev/null 2>&1
+    fi
+}

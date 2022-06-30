@@ -48,7 +48,7 @@ beautiful.init(theme_path .. "/theme.lua")
 -- require("bling").module.window_swallowing.start()
 
 -- Launch picom compositor for rofi transparency
-awful.util.spawn("picom -b")
+awful.util.spawn("picom -b --config $HOME/.config/picom/picom.conf")
 
 require("config")
 
