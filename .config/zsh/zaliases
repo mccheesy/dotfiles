@@ -1,12 +1,12 @@
 # Personal aliases
 alias   ls="ls -h --color=auto"
 alias dots="/usr/bin/git --git-dir=$HOME/.config/dots/ --work-tree=$HOME"
-alias "dots diff"="/usr/bin/git --git-dir=$HOME/.config/dots --work-tree=$HOME diff"
 alias  cat="batcat"
 alias icat="kitty +kitten icat"
 
 # git aliases
 alias  ds="dots status"
+alias dds="dots forgit diff"
 alias  gc="git checkout"
 alias  gs="git status"
 alias nah="git reset --hard; git clean -df;"

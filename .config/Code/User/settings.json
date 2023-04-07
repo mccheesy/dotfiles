@@ -254,7 +254,7 @@
      * Bitbucket, Jira
      */
     "yaml.schemas": {
-        "file:///home/mccheesy/.vscode/extensions/atlassian.atlascode-2.10.12/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
+        "file:///home/mccheesy/.vscode/extensions/atlassian.atlascode-3.0.2/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
     },
     "atlascode.bitbucket.enabled": true,
     "atlascode.jira.enabled": false,

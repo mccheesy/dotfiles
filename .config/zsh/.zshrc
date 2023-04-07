@@ -24,11 +24,14 @@ zplug load
 # fzf
 [ -f "${ZSH_HOME}/.fzf.zsh" ] && source "${ZSH_HOME}/.fzf.zsh"
 
+export GOPATH="$HOME/.local/go"
+
 # Path
 PATH+=":/snap/bin"
 PATH+=":/usr/local/bin"
-PATH+=":$HOME/go/bin"
+PATH+=":/usr/local/go/bin"
 PATH+=":$HOME/.local/bin"
+PATH+=":$HOME/.local/go/bin"
 PATH+=":$ZPLUG_REPOS/junegunn/fzf/bin"
 PATH+=":$ZPLUG_REPOS/wfxr/forgit/bin"
 PATH+=":$HOME/.config/composer/vendor/bin"
