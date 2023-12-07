@@ -1,0 +1,174 @@
+vim.g.mapleader = " "
+
+-- add relative line numbers to netrw
+vim.g.netrw_bufsettings = {
+  "nobl",
+  "noma",
+  "nomod",
+  "nowrap",
+  "nu",
+  "ro",
+  "rnu",
+}
+
+if vim.g.neovide then
+  vim.g.neovide_cursor_trail_length = 0
+  vim.g.neovide_cursor_animation_length = 0
+end
+
+local o = vim.opt
+
+o.background = "dark"
+
+o.guicursor = ""
+o.cursorline = true
+o.backspace = "indent,eol,start"
+
+o.hidden = true
+o.splitbelow = true
+o.splitright = true
+o.switchbuf = "useopen,uselast"
+o.fillchars = {
+  vert = "▕", -- alternatives │
+  fold = " ",
+  eob = " ", -- suppress ~ at EndOfBuffer
+  diff = "╱", -- alternatives = ⣿ ░ ─
+  msgsep = "‾",
+  foldopen = "▾",
+  foldsep = "│",
+  foldclose = "▸",
+}
+
+o.diffopt:append({
+  "vertical",
+  "iwhite",
+  "hiddenoff",
+  "foldcolumn:0",
+  "context:6",
+  "algorithm:histogram",
+  "indent-heuristic",
+})
+-- maybe: o.diffopt = { "internal", "filler", "closeoff", "hiddenoff", "algorithm:minimal" }
+
+o.belloff = "all"
+o.updatetime = 50
+o.colorcolumn = "80"
+o.cmdheight = 2
+o.scrolloff = 10
+o.sidescroll = 1
+o.sidescrolloff = 10
+o.conceallevel = 0
+o.signcolumn = "yes:1"
+o.isfname:append("@-@")
+o.showbreak = [[↪ ]]
+o.showtabline = 0
+o.termguicolors = true
+o.guifont = "Intonemono Nerd Font Mono:h13"
+o.relativenumber = true
+o.number = true
+o.title = true
+o.numberwidth = 1
+o.fileencoding = "utf-8"
+
+o.list = true
+o.listchars = {
+  trail = "•",
+  -- eol = "↴",
+  tab = "» ",
+  extends = "❯",
+  precedes = "❮",
+  nbsp = "_",
+  space = " ",
+}
+
+local indent = 4
+o.tabstop = indent
+o.softtabstop = indent
+o.shiftwidth = indent
+o.expandtab = true
+o.shiftround = true
+o.autoindent = true
+o.smartindent = true
+o.smarttab = true
+
+o.wrap = false
+
+o.incsearch = true
+o.ignorecase = true
+o.smartcase = true
+o.inccommand = "nosplit"
+o.completeopt = "menuone,noinsert,noselect"
+
+o.clipboard = "unnamedplus"
+o.mouse = "a"
+
+o.foldlevelstart = 0
+o.foldexpr = "nvim_treesitter#foldexpr()"
+o.foldmethod = "expr"
+o.foldnestmax = 3
+o.foldtext = [[substitute(getline(v:foldstart),'\\t',repeat('\ ',&tabstop),'g').'...'.trim(getline(v:foldend)) . ' (' . (v:foldend - v:foldstart + 1) . ' lines)']]
+
+o.swapfile = false
+o.undofile = true
+o.backup = false
+o.writebackup = false
+
+o.joinspaces = false
+o.formatoptions = o.formatoptions
+  - "a" -- Auto formatting is BAD.
+  - "t" -- Don't auto format my code. I got linters for that.
+  + "c" -- In general, I like it when comments respect textwidth
+  + "q" -- Allow formatting comments w/ gq
+  - "o" -- O and o, don't continue comments
+  + "r" -- But do continue when pressing enter.
+  + "n" -- Indent past the formatlistpat, not underneath it.
+  + "j" -- Auto-remove comments if possible.
+  - "2" -- I'm not in gradeschool anymore
+
+o.wildignorecase = true
+o.wildmode = "full"
+o.wildignore = {
+  "*.aux",
+  "*.out",
+  "*.toc",
+  "*.o",
+  "*.obj",
+  "*.dll",
+  "*.jar",
+  "*.pyc",
+  "*.rbc",
+  "*.class",
+  "*.gif",
+  "*.ico",
+  "*.jpg",
+  "*.jpeg",
+  "*.png",
+  "*.avi",
+  "*.wav",
+  "*.webm",
+  "*.eot",
+  "*.otf",
+  "*.ttf",
+  "*.woff",
+  "*.doc",
+  "*.pdf",
+  "*.zip",
+  "*.tar.gz",
+  "*.tar.bz2",
+  "*.rar",
+  "*.tar.xz",
+  -- Cache
+  ".sass-cache",
+  "*/vendor/gems/*",
+  "*/vendor/cache/*",
+  "*/.bundle/*",
+  "*.gem",
+  -- Temp/System
+  "*.*~",
+  "*~ ",
+  "*.swp",
+  ".lock",
+  ".DS_Store",
+  "._*",
+  "tags.lock",
+}

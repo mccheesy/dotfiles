@@ -259,4 +259,5 @@
     "atlascode.bitbucket.enabled": true,
     "atlascode.jira.enabled": false,
     "workbench.activityBar.visible": false,
+    "salesforcedx-vscode-core.telemetry.enabled": false
 }

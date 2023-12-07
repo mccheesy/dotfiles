@@ -1,9 +1,3 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.config/zsh/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
 
 # eval "$(dircolors -b ${XDG_CONFIG_HOME:-$HOME/.config}/.dircolors)"
 
@@ -42,13 +36,13 @@ export N_PREFIX="${XDG_DATA_HOME:-$HOME/.local/share}"
 # User configuration
 export LANG=en_US.UTF-8
 export EDITOR="nvim"
-export MANPAGER="sh -c 'col -bx | batcat -l man -p'"
+export MANPAGER="sh -c 'col -bx | cat -l man -p'"
 export NVIM_COLORSCHEME="tokyonight"
 export NVIM_COLORSCHEME_BG="dark"
 
 HISTSIZE=10000
 SAVEHIST=9000
-HISTFILE=$ZSH_HOME/zsh_history
+HISTFILE=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/history
 
 source "$ZSH_HOME/zcompletion"
 source "$ZSH_HOME/cursor_mode"
@@ -66,3 +60,5 @@ function gitChanged {
         git diff $1..$2 -- $3 | grep $4 >/dev/null 2>&1
     fi
 }
+
+[ -s "/home/mccheesy/.jabba/jabba.sh" ] && source "/home/mccheesy/.jabba/jabba.sh"

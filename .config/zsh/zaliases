@@ -1,8 +1,9 @@
 # Personal aliases
 alias   ls="ls -h --color=auto"
 alias dots="/usr/bin/git --git-dir=$HOME/.config/dots/ --work-tree=$HOME"
-alias  cat="batcat"
+alias  cat="bat"
 alias icat="kitty +kitten icat"
+alias    s="kitty +kitten ssh"
 
 # git aliases
 alias  ds="dots status"
@@ -29,6 +30,42 @@ alias dcl="docker-compose logs"
 alias dcp="docker-compose ps"
 alias dcr="docker-compose run"
 alias dcu="docker-compose up -d"
+
+# sfdx aliases
+sfd() {
+    [[ -z $* ]] && return
+
+    local org=$1; shift
+    sf project deploy start -o "$org" "$*"
+}
+sfg() {
+    if [[ -z $* ]]; then
+    elif [[ $# -ge 3 ]]; then
+    else
+        print "sfg requires three arguments:"
+        print "\t1. hash/ref for the 'to' commit"
+        print "\t2. hash/ref for the 'from' commit"
+        print "\t3. output directory"
+        return
+    fi
+
+    if [[ -d $3 ]]; then
+    elif [[ -e $3 ]]; then
+        print "$3 already exists, but is not a directory"
+        return
+    else
+        mkdir $3 || ( print "$3 does not exist, please create the directory and try again" && return )
+    fi
+
+    # sfdx sgd source delta --to "$1" --from "$2" --output "$3"
+    print "sfdx sgd source delta --to $1 --from $2 --output $3"
+}
+sfd() {
+    [[ -n $* ]] && return
+
+    local org=$1; shift
+    sf project retrieve start -o "$org" "$*"
+}
 
 alias python="python3"
 alias pip="pip3"
