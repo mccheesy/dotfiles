@@ -1,4 +1,3 @@
-
 # eval "$(dircolors -b ${XDG_CONFIG_HOME:-$HOME/.config}/.dircolors)"
 
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"

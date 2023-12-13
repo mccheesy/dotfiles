@@ -32,8 +32,7 @@
     "editor.guides.indentation": false,
     "editor.lineNumbers": "relative",
     "editor.minimap.enabled": false,
-    "explorer.openEditors.visible": 0,
-    "workbench.editor.showTabs": false,
+    "workbench.editor.showTabs": "none",
     "workbench.sideBar.location": "right",
     "workbench.statusBar.visible": true, // visible for VIM mode/commands
 
@@ -58,8 +57,6 @@
         // Only show the scrollbar on hover.
         ".editor .scrollbar .slider": "visibility: hidden",
         ".editor .scrollbar:hover .slider": "visibility: initial",
-        // Change cursor color.
-        ".monaco-editor .cursor": "background: linear-gradient(to bottom, #7f00ff, #e100ff) !important; color: #292D3E !important"
     },
 
     /**
@@ -77,7 +74,7 @@
     // "editor.hover.enabled": false,
     "editor.lightbulb.enabled": false,
     "editor.matchBrackets": "never",
-    "editor.occurrencesHighlight": false,
+    "editor.occurrencesHighlight": "off",
     "editor.overviewRulerBorder": false,
     "editor.renderControlCharacters": false,
     "editor.renderLineHighlight": "none",
@@ -92,8 +89,8 @@
     /**
      * Typography
      */
-    "workbench.colorTheme": "Solarized Dark",
-    "editor.fontFamily": "'SauceCodePro Nerd Font Mono', 'monospace', monospace",
+    "workbench.colorTheme": "Rosé Pine",
+    "editor.fontFamily": "'Intonemono Nerd Font Mono', 'monospace', monospace",
     "editor.fontSize": 16,
     "editor.lineHeight": 30,
     "editor.suggestFontSize": 15,
@@ -223,7 +220,7 @@
     "git.autoStash": true,
     "git.autofetch": true,
     "git.autofetchPeriod": 3600,
-    "git.branchValidationRegex": "^(bug|chore|feat|feature|fix|hotfix)\\/(BIZ|ENG|ES|MKT|PLAT)-\\d+(-[a-zA-Z\\d]+)+$",
+    "git.branchValidationRegex": "^(bug|chore|feat|feature|fix|hotfix)\/\\w+$",
     "git.closeDiffOnOperation": true,
     "git.commandsToLog": [
         "commit",
@@ -234,9 +231,9 @@
     ],
     "git.rebaseWhenSync": true,
     "git.useCommitInputAsStashMessage": true,
-    // "gitlens.fileAnnotations.command": "blame",
-    // "gitlens.hovers.changesDiff": "hunk",
-    // "gitlens.blame.ignoreWhitespace": true,
+    "gitlens.fileAnnotations.command": "blame",
+    "gitlens.hovers.changesDiff": "hunk",
+    "gitlens.blame.ignoreWhitespace": true,
 
     /**
      * SplitHTMLAttributes
@@ -258,6 +255,6 @@
     },
     "atlascode.bitbucket.enabled": true,
     "atlascode.jira.enabled": false,
-    "workbench.activityBar.visible": false,
-    "salesforcedx-vscode-core.telemetry.enabled": false
+    "salesforcedx-vscode-core.telemetry.enabled": false,
+    "workbench.activityBar.location": "hidden"
 }

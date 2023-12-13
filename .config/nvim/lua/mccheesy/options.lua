@@ -5,7 +5,7 @@ if vim.g.neovide then
   vim.g.neovide_cursor_animation_length = 0
 end
 
-vim.opt.guicursor = ""
+vim.opt.guicursor="n-v-c:block,i-ci-ve:ver25,r-cr:hor20,o:hor50"
 
 vim.opt.number = true
 vim.opt.relativenumber = true
@@ -24,7 +24,7 @@ vim.opt.wrap = false
 
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undodir = vim.fn.stdpath("cache") .. "/nvim/undodir"
+vim.opt.undodir = vim.fn.stdpath("cache") .. "/undodir"
 vim.opt.undofile = true
 
 vim.opt.hlsearch = false
@@ -49,7 +49,7 @@ vim.opt.backspace = 'indent,eol,start'
 -- folding
 vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
 vim.opt.foldmethod = "expr"
-vim.opt.foldlevel = 0
+vim.opt.foldlevel = 5
 
 vim.opt.belloff = "all"
 
