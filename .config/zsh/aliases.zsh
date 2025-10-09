@@ -34,7 +34,10 @@ alias gt='git tag'
 alias nah='git reset --hard; git clean -df'
 
 # Dotfiles management (bare repository)
-alias dots='git --git-dir=$HOME/.config/dotfiles/ --work-tree=$HOME'
+dots() {
+	/usr/bin/git --git-dir="$HOME/.config/dotfiles" --work-tree="$HOME" "$@"
+}
+compdef _git dots
 alias ds='dots status -s'
 
 # Modern tool replacements (if available)
@@ -44,6 +47,19 @@ command -v bat >/dev/null && alias cat='bat --paging=never'
 # Provide convenient alternatives without overriding system commands
 command -v eza >/dev/null && alias ll='eza -la --group-directories-first'
 command -v eza >/dev/null && alias tree='eza --tree'
+
+# Docker shortcuts
+command -v podman >/dev/null && alias docker=podman
+command -v podman-compose >/dev/null && alias docker-compose=podman-compose
+if command -v docker-compose >/dev/null; then
+	alias dcb='docker-compose up -d --build'
+	alias dcd='docker-compose down'
+	alias dce='docker-compose exec'
+	alias dcl='docker-compose logs'
+	alias dcp='docker-compose ps'
+	alias dcr='docker-compose run'
+	alias dcu='docker-compose up -d'
+fi
 
 # Lazygit shortcuts (conditional on installation)
 if command -v lazygit >/dev/null; then
@@ -63,14 +79,5 @@ alias path='echo $PATH | tr ":" "\n"'
 alias fpath='echo $FPATH | tr ":" "\n"'
 alias h='history'
 alias j='jobs'
-
-# Docker shortcuts
-alias dcb='docker-compose up -d --build'
-alias dcd='docker-compose down'
-alias dce='docker-compose exec'
-alias dcl='docker-compose logs'
-alias dcp='docker-compose ps'
-alias dcr='docker-compose run'
-alias dcu='docker-compose up -d'
 
 # Device-specific configurations are loaded separately (see interactive.zsh)
