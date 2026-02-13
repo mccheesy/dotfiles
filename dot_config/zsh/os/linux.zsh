@@ -41,5 +41,29 @@ if [[ -z "$SSH_AUTH_SOCK" ]] && [[ -n "$XDG_RUNTIME_DIR" ]]; then
     unset _gcr_sock
 fi
 
+# Route passphrase prompts through Gnome's GUI dialog so passphrases
+# are offered for storage in the keyring. Without this, ssh-add prompts
+# in the terminal and the keyring never sees the passphrase.
+export SSH_ASKPASS="/usr/libexec/gcr4-ssh-askpass"
+export SSH_ASKPASS_REQUIRE="prefer"
+
+# Auto-load SSH private keys when the agent is reachable but empty.
+# Runs once per session (exit code 1 = agent up, no keys loaded).
+# Skips .pub, .ppk (PuTTY), .pem (typically AWS key pairs), and
+# known_hosts/authorized_keys/config files.
+if [[ -n "$SSH_AUTH_SOCK" ]] && [[ -S "$SSH_AUTH_SOCK" ]]; then
+    ssh-add -l &>/dev/null
+    if [[ $? -eq 1 ]]; then
+        local _key
+        for _key in ~/.ssh/*(N.); do
+            case "${_key:t}" in
+                *.pub|*.ppk|*.pem|known_hosts*|authorized_keys*|config*) continue ;;
+                *) ssh-add "$_key" 2>/dev/null ;;
+            esac
+        done
+        unset _key
+    fi
+fi
+
 # Linux-specific environment
 export BROWSER="${BROWSER:-firefox}"
