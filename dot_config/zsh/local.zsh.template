@@ -1,0 +1,104 @@
+# Device-specific aliases and functions
+# This file is NOT tracked in dotfiles - keep it local to each machine
+
+# ============================================================================
+# WORK-SPECIFIC CONFIGURATION TEMPLATE
+# ============================================================================
+# Copy this template to local.zsh and customize for your environment
+
+# AWS Configuration (replace with your actual values)
+# export CPL_DURATION=14400
+# export CPL_ARN="arn:aws:iam::YOUR-ACCOUNT-ID:role/YOUR-ROLE-NAME"
+
+# Work-specific aliases (replace with your employee/user ID)
+# if [[ "$(id -F)" -eq "YOUR-EMPLOYEE-ID" ]]; then
+#     # SSO login
+#     command -v your_sso_tool >/dev/null && alias sso='your_sso_tool --user YOUR-USER-ID'
+#
+#     # Company-specific shortcuts
+#     alias company-vpn='sudo openconnect --protocol=gp your-company.vpn.com'
+#     alias jump-server='ssh your-user@work-server.your-company.com'
+#
+#     # Development environment
+#     export WORK_PROJECT_DIR="$HOME/dev/work-projects"
+# fi
+
+# ============================================================================
+# SALESFORCE CLI CONFIGURATION (if using Salesforce)
+# ============================================================================
+# if command -v sf >/dev/null; then
+#     alias sfr='sf project retrieve start'
+#     alias sfd='sf project deploy start'
+#     alias sfc='sf project deploy start --dry-run'
+#     alias sft='sf apex run test'
+#
+#     # Set Salesforce target org with confirmation
+#     function sfo() {
+#         if [[ $# -eq 0 ]]; then
+#             echo "Usage: sfo <org-alias>"
+#             return 1
+#         fi
+#         sf config set target-org "$1" && echo "✓ Target org set to: $1"
+#     }
+# fi
+
+# ============================================================================
+# POWER APPS CLI CONFIGURATION (if using Power Platform)
+# ============================================================================
+# if command -v pac >/dev/null; then
+#     # Export and unpack solution
+#     pse() {
+#         if [[ "$#" -ne 1 ]]; then
+#             echo "You must provide the name of the solution to export"
+#             return 1
+#         fi
+#         pac solution export --name "${1-default}" --path "./solutions/${1-default}.zip" --managed false --async false --overwrite
+#         pac solution unpack --zipFile "./solutions/${1-default}.zip" --folder "sourcecode/${1-default}" --packageType unmanaged --errorlevel Info --useLcid false --useUnmanagedFileForMissingManaged false --disablePluginRemap false --allowDelete true --clobber true
+#     }
+#
+#     # Unpack solution
+#     psu() {
+#         if [[ "$#" -ne 1 ]]; then
+#             echo "You must provide the name of the solution to unpack"
+#             return 1
+#         fi
+#         pac solution unpack --zipFile "./solutions/${1-default}.zip" --folder "sourcecode/${1-default}" --packageType unmanaged --errorlevel Info --useLcid false --useUnmanagedFileForMissingManaged false --disablePluginRemap false --allowDelete true --clobber true
+#     }
+#
+#     # Pack solution
+#     psp() {
+#         if [[ "$#" -ne 1 ]]; then
+#             echo "You must provide the name of the solution to pack"
+#             return 1
+#         fi
+#         pac solution pack --zipFile "./solutions/${1-default}.zip" --folder "sourcecode/${1-default}" -c -ad -aw
+#     }
+#
+#     # Import solution
+#     psi() {
+#         if [[ "$#" -ne 1 ]]; then
+#             echo "You must provide the name of the solution to import"
+#             return 1
+#         fi
+#         pac solution import --path "./solutions/${1-default}.zip" -ap --force-overwrite --publish-changes
+#     }
+# fi
+
+# ============================================================================
+# PERSONAL MACHINE CONFIGURATION
+# ============================================================================
+# Personal shortcuts and aliases
+# alias gaming='steam'
+# alias backup='rsync -av ~/Documents/ /backup/drive/'
+# alias personal-server='ssh user@your-personal-server.com'
+
+# Personal development environment
+# export PERSONAL_PROJECT_DIR="$HOME/Code/personal"
+# export GITHUB_TOKEN="your-github-token"  # Use environment or keychain instead
+
+# ============================================================================
+# MACHINE-SPECIFIC CONFIGURATION
+# ============================================================================
+# Customize based on this specific machine's role/purpose
+# alias edit-hosts='sudo $EDITOR /etc/hosts'
+# alias mount-network='mount -t smbfs //server/share ~/mnt/network'

@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# Fetch 24-hour AWS STS session token and store in the mfa profile
+# See http://docs.aws.amazon.com/cli/latest/reference/sts/get-session-token.html .
+# You must have jq installed and in your PATH https://stedolan.github.io/jq/ .
+#
+# usage: aws-creds MFA_TOKEN
+
+AWS_DIR="${XDG_CONFIG_DIR:-$HOME/.config}/aws"
+CREDENTIALS_FILE="${AWS_DIR}/credentials"
+
+function purge-old-creds() {
+    while IFS=' = ' read key value; do
+        if [[ $key == \[*] ]]; then
+            section=$key
+        elif [[ $value ]] && [[ $section == '[default]' ]]; then
+            if [[ $key == 'aws_access_key_id' ]]; then
+                AWS_ACCESS_KEY=$value
+            elif [[ $key == 'aws_secret_access_key' ]]; then
+                AWS_SECRET_ACCESS_KEY=$value
+            fi
+        fi
+    done <"${CREDENTIALS_FILE}"
+
+    cat <<EOF >"${CREDENTIALS_FILE}"
+[default]
+aws_access_key_id = $AWS_ACCESS_KEY
+aws_secret_access_key = $AWS_SECRET_ACCESS_KEY
+EOF
+}
+
+function append-new-creds() {
+    cat <<EOF >>"${CREDENTIALS_FILE}"
+[mfa]
+aws_access_key_id = $MFA_AWS_ACCESS_KEY_ID
+aws_secret_access_key = $MFA_AWS_SECRET_ACCESS_KEY
+aws_session_token = $MFA_AWS_SESSION_TOKEN
+EOF
+}
+
+function aws-creds() {
+    local mfa_token=$1
+    if [[ ! $mfa_token ]]; then
+        echo "missing required argument: MFA_TOKEN" 1>&2
+        return 99
+    fi
+
+    # Clean up the old mfa credentials by recreating the credentials file
+    purge-old-creds
+
+    # use aws sts get-caller-identity to get the ARN
+    local ret identity_json
+    identity_json=$(aws sts get-caller-identity)
+    ret="$?"
+    if [[ $ret -ne 0 || ! $identity_json ]]; then
+        echo "failed to get identity for caller: $identity_json" 1>&2
+        return "$ret"
+    fi
+
+    # parse the result and replace 'user' with 'mfa' for future calls
+    local jq="jq --exit-status --raw-output"
+    local mfa_arn user_arn
+    user_arn=$(echo "$identity_json" | $jq .Arn)
+    ret="$?"
+    if [[ $ret -ne 0 || ! $user_arn ]]; then
+        echo "failed to parse output for Arn: $identity_json" 1>&2
+        return "$ret"
+    fi
+    mfa_arn=$(echo "$user_arn" | sed 's/:user\//:mfa\//')
+
+    # use aws sts get-session-token to get a refreshed token
+    local creds_json
+    creds_json="$(aws --output json sts get-session-token --duration-seconds 86400 --serial-number $mfa_arn --token-code $mfa_token)"
+    ret="$?"
+    if [[ $ret -ne 0 || ! $creds_json ]]; then
+        echo "failed to get credentials for $mfa_arn: $creds_json" 1>&2
+        return "$ret"
+    fi
+
+    # Parse all the credentials from the output, failing if unable to parse
+    MFA_AWS_ACCESS_KEY_ID=$(echo "$creds_json" | $jq .Credentials.AccessKeyId)
+    ret="$?"
+    if [[ $ret -ne 0 || ! $MFA_AWS_ACCESS_KEY_ID ]]; then
+        echo "failed to parse output for AWS_ACCESS_KEY_ID: $creds_json" 1>&2
+        return "$ret"
+    fi
+
+    MFA_AWS_SECRET_ACCESS_KEY=$(echo "$creds_json" | $jq .Credentials.SecretAccessKey)
+    ret="$?"
+    if [[ $ret -ne 0 || ! $MFA_AWS_SECRET_ACCESS_KEY ]]; then
+        echo "failed to parse output for AWS_SECRET_ACCESS_KEY: $creds_json" 1>&2
+        return "$ret"
+    fi
+
+    MFA_AWS_SESSION_TOKEN=$(echo "$creds_json" | $jq .Credentials.SessionToken)
+    ret="$?"
+    if [[ $ret -ne 0 || ! $MFA_AWS_SESSION_TOKEN ]]; then
+        echo "failed to parse output for AWS_SESSION_TOKEN: $creds_json" 1>&2
+        return "$ret"
+    fi
+
+    # Append the new MFA credentials to the credentials file
+    append-new-creds
+
+    echo "Completed aws session token refresh. Use --profile mfa for AWS operations"
+}
+
+aws-creds "$@"
