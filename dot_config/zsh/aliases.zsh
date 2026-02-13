@@ -28,13 +28,6 @@ alias glo='git log --oneline --decorate --graph --all'
 alias gt='git tag'
 alias nah='git reset --hard; git clean -df'
 
-# Dotfiles management (bare repository)
-dots() {
-	/usr/bin/git --git-dir="$HOME/.config/dotfiles" --work-tree="$HOME" "$@"
-}
-compdef _git dots
-alias ds='dots status -s'
-
 # Modern tool replacements (if available)
 command -v nvim >/dev/null && alias vi='nvim'
 command -v bat >/dev/null && alias cat='bat --paging=never'
@@ -57,10 +50,7 @@ if command -v docker-compose >/dev/null; then
 fi
 
 # Lazygit shortcuts (conditional on installation)
-if command -v lazygit >/dev/null; then
-    alias lg='lazygit'
-    alias dlg='lazygit --git-dir=$HOME/.config/dotfiles --work-tree=$HOME'
-fi
+command -v lazygit >/dev/null && alias lg='lazygit'
 
 # Directory shortcuts
 alias dl='cd ~/Downloads'

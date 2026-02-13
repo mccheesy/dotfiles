@@ -3,7 +3,7 @@ export LANG="en_US.UTF-8"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
-export XDG_CACHE_DIR="${XDG_CACHE_DIR:-$HOME/.cache}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 
 # OS Detection for cross-platform support
 export ZSHCONFIG_OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
@@ -12,11 +12,8 @@ case "$ZSHCONFIG_OS" in
     linux*) export ZSHCONFIG_OS="linux" ;;
 esac
 
-# Dotfiles bare git repository location (work-tree is $HOME)
-export DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.config/dotfiles}"
-
 ZDOTDIR="${ZDOTDIR:-$XDG_CONFIG_HOME/zsh}"
-export ZCACHEDIR="$XDG_CACHE_DIR/zsh"
+export ZCACHEDIR="$XDG_CACHE_HOME/zsh"
 [[ -d "$ZCACHEDIR" ]] || mkdir -p "$ZCACHEDIR"
 
 # Optimized Homebrew detection (cross-platform)
