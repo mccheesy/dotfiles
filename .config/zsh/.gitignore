@@ -1,2 +1,24 @@
+# Device-specific configurations
+local.zsh
+
+# Runtime and cache files
+.zsh_history
 .zsh_sessions/
+*.zwc
+*.zwc.old
+
+# Completion cache and dumps
+.zcompdump*
+completion-cache/
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+
+# Personal credentials or keys (if any config files contain them)
+**/secrets/
+**/*.key
+**/*.pem
+**/.env.local
 .secrets.zsh

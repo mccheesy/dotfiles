@@ -41,6 +41,7 @@ set foldlevelstart=3
 " Set Theme
 set termguicolors
 set background=dark
+colorscheme gruvbox
 
 " fzf mappings
 nnoremap <silent> <C-t> :Buffers<CR>

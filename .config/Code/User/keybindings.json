@@ -200,7 +200,7 @@
     {
         "key": "alt+f",
         "command": "github.copilot.chat.attachFile",
-        "when": "(sideBarFocus && activeViewlet == 'github-copilot-chat.chatView') || (panelFocus && activePanel == 'github-copilot-chat.chatView') || (auxiliaryBarFocus && activeAuxiliary == 'github-copilot-chat.chatView')"
+        "when": "workbench.panel.chat.view.copilot.active"
     },
     {
         "key": "alt+c",
