@@ -1,20 +1,30 @@
 vim.cmd([[set mouse=nvi]])
 vim.cmd([[set noswapfile]])
-vim.o.winborder = "rounded"
-vim.o.tabstop = 4
-vim.o.shiftwidth = 4
-vim.o.showtabline = 4
-vim.o.signcolumn = "yes"
-vim.o.wrap = false
-vim.o.cursorcolumn = false
-vim.o.ignorecase = true
-vim.o.smartindent = true
-vim.o.termguicolors = true
-vim.o.undofile = true
-vim.o.number = true
-vim.o.relativenumber = true
-vim.o.showtabline = 0
-vim.o.clipboard = "unnamedplus"
+vim.opt.wrap = false
+vim.opt.linebreak = false
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.cursorline = true
+vim.opt.signcolumn = "yes"
+vim.opt.colorcolumn = "80"
+vim.opt.spell = false
+vim.opt.conceallevel = 0
+vim.opt.showmode = true
+vim.opt.showcmd = true
+vim.opt.laststatus = 2
+vim.opt.scrolloff = 5
+
+vim.opt.winborder = "rounded"
+vim.opt.showtabline = 0
+
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.ignorecase = true
+vim.opt.smartindent = true
+
+vim.opt.termguicolors = true
+vim.opt.undofile = true
+vim.opt.clipboard = "unnamedplus"
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(ev)
@@ -43,7 +53,8 @@ vim.pack.add({
 	{ src = "https://github.com/stevearc/oil.nvim" },
 	{ src = "https://github.com/nvim-mini/mini.pick", version = "stable" },
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
-	{ src = "https://github.com/mason-org/mason.nvim" }
+	{ src = "https://github.com/mason-org/mason.nvim" },
+	{ src = "https://github.com/bwpge/homekey.nvim" }
 })
 
 vim.cmd(":hi statusline guibg=NONE")
@@ -51,11 +62,12 @@ vim.cmd("colorscheme rose-pine")
 
 require("oil").setup()
 require("mini.pick").setup()
-require("mason").setup()
 require("nvim-treesitter.configs").setup({
-	ensure_installed = { "lua", "python" },
+	ensure_installed = { "lua", "python", "markdown", "markdown_inline" },
 	highlight = { enable = true }
 })
+require("mason").setup()
+require("homekey").setup()
 
 vim.cmd(":hi statusline guibg=NONE")
 vim.cmd("colorscheme rose-pine")
@@ -78,8 +90,59 @@ map({ "n", "v", "x" }, "<leader>fh", ":Pick help<CR>", { desc = "Help" })
 map({ "n", "v", "x" }, "<leader>ft", ":Pick man<CR>", { desc = "Help" })
 map({ "n" }, "<leader>e", "<cmd>Oil<CR>")
 map({ "n" }, "<C-q>", ":copen<CR>", { desc = "View quickfix", silent = true })
-map({ "n" }, "<leader>w", "<Cmd>update<CR>", { desc = "Write the current buffer." })
+map({ "n" }, "<leader>ww", "<Cmd>update<CR>", { desc = "Write the current buffer." })
 -- map({ "n" }, "<M-n>", "<cmd>resize +2<CR>")
 -- map({ "n" }, "<M-e>", "<cmd>resize -2<CR>")
 -- map({ "n" }, "<M-i>", "<cmd>vertical resize +5<CR>")
 -- map({ "n" }, "<M-m>", "<cmd>vertical resize -5<CR>")
+
+-- Define a toggle function for prose writing mode
+local prose_mode = false
+
+function ToggleProseMode()
+  prose_mode = not prose_mode
+
+  if prose_mode then
+    -- Enable prose-friendly settings
+    vim.opt.wrap = true
+    vim.opt.linebreak = true
+    vim.opt.number = false
+    vim.opt.relativenumber = false
+    vim.opt.cursorline = false
+	vim.opt.signcolumn = "no"
+    vim.opt.colorcolumn = ""
+    vim.opt.spell = true
+    vim.opt.conceallevel = 2
+    vim.opt.showmode = false
+    vim.opt.showcmd = false
+    vim.opt.laststatus = 0
+    vim.opt.scrolloff = 999 -- center cursor
+    vim.notify("📝 Prose mode enabled")
+  else
+    -- Restore your usual code editing defaults
+    vim.opt.wrap = false
+    vim.opt.linebreak = false
+    vim.opt.number = true
+    vim.opt.relativenumber = true
+    vim.opt.cursorline = true
+    vim.opt.colorcolumn = "80"
+    vim.opt.spell = false
+    vim.opt.conceallevel = 0
+    vim.opt.showmode = true
+    vim.opt.showcmd = true
+    vim.opt.laststatus = 2
+    vim.opt.scrolloff = 5
+    vim.notify("💻 Prose mode disabled")
+  end
+end
+
+vim.api.nvim_create_user_command(
+  'ToggleProseMode',
+  ToggleProseMode,
+  {
+    desc = 'Toggles prose mode' -- Optional, but good practice
+  }
+)
+
+-- Keybinding to toggle prose mode
+vim.keymap.set("n", "<leader>wp", ToggleProseMode, { desc = "Toggle focused prose mode" })

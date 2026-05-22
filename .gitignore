@@ -1,0 +1,61 @@
+# personal data folders
+Books/
+Code/
+Desktop/
+Documents/
+Downloads/
+Music/
+Pictures/
+Projects/
+Public/
+Templates/
+Videos/
+kb/
+
+# temp / cache
+.bash_history
+.cache/
+.local/state/
+
+# secrets
+.gnupg
+.pki
+.ssh
+.ssl
+
+# applications / games
+AppImages/
+Games/
+go/
+haxe/
+homebrew/
+.local/bin/
+.local/share/
+.steam/
+.var/
+.steampath
+.steampid
+
+# package managers / lang tools
+node_modules/
+vendor/
+.dotnet/
+.java/
+.local/lib/
+.net/
+.npm/
+.nuget/
+.haxelib
+.python_history
+
+# stubborn hard-coded caches & tools
+.cursor/
+.dbus/
+.skiko/
+.templateengine/
+.vscode-oss/
+.vscode/
+.xdg/
+fgmod-plus/
+
+
