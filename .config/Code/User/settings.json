@@ -16,7 +16,7 @@
     "editor.rulers": [100],
 
     // File Handling
-    "files.insertFinalNewline": true,
+    "files.insertFinalNewline": false,
     "files.trimFinalNewlines": true,
     "files.trimTrailingWhitespace": true,
     "files.exclude": {
@@ -55,16 +55,16 @@
     "editor.renderLineHighlight": "none",
     "editor.selectionHighlight": false,
     "editor.hideCursorInOverviewRuler": true,
-    "editor.hover.enabled": false,
+    "editor.hover.enabled": true,
     "editor.parameterHints.enabled": false,
     "editor.quickSuggestions": {
-        "other": "off",
-        "comments": "off",
-        "strings": "off"
+        "other": "on",
+        "comments": "on",
+        "strings": "on"
     },
-    "editor.wordBasedSuggestions": "off",
+    "editor.wordBasedSuggestions": "allDocuments",
     "editor.suggest.showStatusBar": false,
-    "editor.inlineSuggest.enabled": false,
+    "editor.inlineSuggest.enabled": true,
     "editor.stickyScroll.enabled": false,
 
     // Go-to Behavior
@@ -94,11 +94,11 @@
      */
     "workbench.colorTheme": "Rosé Pine",
     "editor.fontFamily": "'M+1Code Nerd Font Mono', 'monospace', monospace",
-    "editor.fontSize": 16,
+    "editor.fontSize": 18,
     "editor.lineHeight": 30,
     "editor.suggestFontSize": 15,
     "editor.suggestLineHeight": 28,
-    "terminal.integrated.fontSize": 15,
+    "terminal.integrated.fontSize": 18,
     "terminal.integrated.lineHeight": 1.5,
     "terminal.integrated.inheritEnv": false,
 
@@ -173,6 +173,14 @@
     "[javascript]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
+    "[plaintext]": {
+        "editor.wordWrap": "bounded",
+        "editor.wordWrapColumn": 100
+    },
+    "[markdown]": {
+        "editor.wordWrap": "bounded",
+        "editor.wordWrapColumn": 100
+    },
     "[yaml]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
@@ -200,18 +208,20 @@
     "apex.trace.server": "messages",
     "apexdox.docblock.alignItems": true,
     "apexPMD.commandBufferSize": 32,
-    "apexPMD.jrePath": "/opt/homebrew/Cellar/openjdk@17/17.0.16/",
+    "apexPMD.jrePath": "/opt/homebrew/Cellar/openjdk@17/17.0.17/",
     "apexPMD.runOnFileChange": true,
     "apexPMD.runOnFileOpen": true,
     "apexPMD.rulesets": ["apex-rules.xml"],
     "salesforcedx-vscode-core.telemetry.enabled": false,
     "salesforcedx-vscode-apex.enable-semantic-errors": true,
-    "salesforcedx-vscode-apex.java.home": "/opt/homebrew/Cellar/openjdk@17/17.0.16/",
+    "salesforcedx-vscode-apex.java.home": "/opt/homebrew/Cellar/openjdk@17/17.0.19/",
     "salesforcedx-vscode-apex.languageServer.restartBehavior": "reset",
+    "salesforcedx-vscode-core.clearOutputTab": true,
+    "salesforcedx-vscode-core.detectConflictsForDeployAndRetrieve": false,
+    "salesforcedx-vscode-core.enable-sobject-refresh-on-startup": true,
     "salesforcedx-vscode-core.retrieve-test-code-coverage": true,
     "salesforcedx-vscode-core.SF_LOG_LEVEL": "debug",
     "salesforcedx-vscode-soql.experimental.validateQueries": true,
-    "codeAnalyzer.enableV5": true,
     "codeAnalyzer.analyzeOnSave.enabled": true,
 
     // C/C++ Development
@@ -225,7 +235,7 @@
     "plantuml.render": "Local",
     "plantuml.exportFormat": "png",
     "plantuml.exportSubFolder": false,
-    "plantuml.jar": "/opt/homebrew/Cellar/plantuml/1.2024.8/libexec/plantuml.jar",
+    "plantuml.jar": "/opt/homebrew/Cellar/plantuml/1.2026.2/libexec/plantuml.jar",
 
     // Snowflake
     "snowflake.connectionsConfigFile": "/Users/a206730145/.snowflake/connections.toml",
@@ -356,7 +366,7 @@
         },
         // Save file (<leader>w)
         {
-            "before": ["<leader>", "w"],
+            "before": ["<leader>", "s", "s"],
             "commands": ["workbench.action.files.save"]
         },
 
@@ -477,14 +487,8 @@
         }
     ],
 
-    // YAML Schemas
-    "yaml.schemas": {
-        "file:///Users/a206730145/.vscode/extensions/atlassian.atlascode-4.0.1/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
-    },
-
     // Extension Telemetry & Misc
     "redhat.telemetry.enabled": false,
-    "vsicons.dontShowNewVersionMessage": true,
 
     /**
      * ============================================
@@ -528,5 +532,56 @@
         "**/build/**": true,
         "**/.vscode/**": true
     },
-    "zenMode.showTabs": "single"
+    "zenMode.showTabs": "single",
+    "plantuml.server": "localhost:8080",
+    "terminal.external.osxExec": "WezTerm.app",
+    "terminal.integrated.defaultProfile.osx": "zsh",
+    "snyk.advanced.cliPath": "/Users/a206730145/Users/a206730145/.local/share/snyk/vscode-cli/snyk-macos-arm64",
+    "snyk.yesWelcomeNotification": false,
+    "snyk.trustedFolders": [
+        "/Users/a206730145/Code/TechOpsForce",
+        "/Users/a206730145/Code/usg-ba-ee",
+        "/Users/a206730145/Code/psst-messaging",
+        "/Users/a206730145/Code/i2a",
+        "/Users/a206730145/Code/one-title-platform-service",
+        "/Users/a206730145/Code/context-layer"
+    ],
+    "snyk.securityAtInception.autoConfigureSnykMcpServer": true,
+    "snyk.securityAtInception.executionFrequency": "On Code Generation",
+    "terminal.integrated.bellDuration": 0,
+    "terminal.integrated.persistentSessionScrollback": 1000,
+    "terminal.integrated.shellIntegration.history": 1000,
+    "terminal.integrated.profiles.linux": {
+        "bash": {
+            "path": "bash",
+            "args": [
+                "-l"
+            ],
+            "icon": "terminal-bash"
+        },
+        "zsh": {
+            "path": "zsh",
+            "args": [
+                "-l"
+            ]
+        }
+    },
+    "terminal.integrated.profiles.osx": {
+        "bash": {
+            "path": "/bin/bash",
+            "args": [
+                "-l"
+            ],
+            "icon": "terminal-bash"
+        },
+        "zsh": {
+            "path": "zsh",
+            "args": [
+                "-l"
+            ]
+        }
+    },
+    "atlascode.rovodev.showEntitlementNotifications": false,
+    "workbench.panel.showLabels": false,
+    "snyk.advanced.autoSelectOrganization": false
 }

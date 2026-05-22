@@ -1,15 +1,25 @@
-# Performance-optimized zsh configuration
-# Skip global compinit for speed boost
-skip_global_compinit=1
+export HISTSIZE=10000
+export SAVEHIST=9000
 
-# Core initialization (order matters for performance)
-source "$ZDOTDIR/core/options.zsh"
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.config/zsh/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
 
-# OS-specific environment loading
-[[ -f "$ZDOTDIR/os/$ZSHCONFIG_OS.zsh" ]] && source "$ZDOTDIR/os/$ZSHCONFIG_OS.zsh"
+for f in $ZDOTDIR/interactive.d/*.zsh; do
+  [ -r "$f" ] && . "$f"
+done
 
-# Completion setup (after OS-specific fpath configuration)
-source "$ZDOTDIR/core/completion.zsh"
+# VSCode shell integration (MUST load after Zim init to avoid duplicate compinit)
+# Only load in VS Code terminal
+if [[ "$TERM_PROGRAM" == "vscode" ]]; then
+    # Load VS Code shell integration
+    local vscode_integration="/Applications/Visual Studio Code.app/Contents/Resources/app/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-rc.zsh"
+    if [[ -r "$vscode_integration" ]]; then
+        . "$vscode_integration" 2>/dev/null || true
+    fi
+fi
 
-# Interactive shell setup (only when needed)
-[[ $- == *i* ]] && source "$ZDOTDIR/core/interactive.zsh"
+export HISTFILE="$XDG_CACHE_HOME/zsh/history"
