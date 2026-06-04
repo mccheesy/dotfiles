@@ -1,0 +1,30 @@
+{
+  "plugins": {
+    "homekey.nvim": {
+      "rev": "f88080c",
+      "src": "https://github.com/bwpge/homekey.nvim"
+    },
+    "mason.nvim": {
+      "rev": "ad7146a",
+      "src": "https://github.com/mason-org/mason.nvim",
+      "version": "'v2.3.0'"
+    },
+    "mini.pick": {
+      "rev": "fa1e449",
+      "src": "https://github.com/nvim-mini/mini.pick",
+      "version": "'stable'"
+    },
+    "neovim": {
+      "rev": "72a04c4",
+      "src": "https://github.com/rose-pine/neovim"
+    },
+    "nvim-lspconfig": {
+      "rev": "229b79051b380377664edc4cbd534930154921a1",
+      "src": "https://github.com/neovim/nvim-lspconfig"
+    },
+    "oil.nvim": {
+      "rev": "919e155",
+      "src": "https://github.com/stevearc/oil.nvim"
+    }
+  }
+}

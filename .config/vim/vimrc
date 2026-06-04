@@ -1,0 +1,63 @@
+set mouse=a
+
+" Use tabs instead of buffers
+set switchbuf=usetab,newtab
+
+" use system clipboard
+set clipboard=unnamed,unnamedplus
+
+set number
+set cursorline
+set relativenumber
+
+set wrap
+set nolist
+set linebreak
+set breakat&vim
+
+set scrolloff=5
+set sidescrolloff=10
+
+filetype plugin indent on
+set autoindent
+set tabstop=4
+set shiftwidth=4
+set expandtab
+
+set wildmenu
+set lazyredraw
+set showmatch
+
+set incsearch
+set hlsearch
+
+set foldenable
+set foldlevelstart=3
+
+" Set Theme
+set termguicolors
+set background=dark
+
+" fzf mappings
+nnoremap <silent> <C-t> :Buffers<CR>
+nnoremap <silent> <C-p> :Files<CR>
+
+highlight Normal guibg=NONE ctermbg=NONE
+highlight Cursorline guibg=NONE ctermbg=NONE
+highlight LineNr guibg=NONE ctermbg=NONE
+highlight SignColumn guibg=NONE ctermbg=NONE
+highlight Comments gui=italic cterm=italic
+
+" Key Mappings
+let mapleader=" "
+
+let g:netrw_banner=0
+let g:netrw_browse_split=4
+
+" Stop highlighting after searching
+nnoremap <leader><space> :nohlsearch<CR>
+
+" Open and close folds
+nnoremap <space> za
+
+autocmd! bufwritepost .vimrc source %
