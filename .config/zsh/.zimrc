@@ -1,0 +1,12 @@
+zmodule environment
+zmodule git
+zmodule input
+zmodule utility
+zmodule zsh-users/zsh-syntax-highlighting
+zmodule zsh-users/zsh-history-substring-search
+zmodule zsh-users/zsh-autosuggestions
+zmodule zsh-users/zsh-completions
+zmodule completion
+zmodule mafredri/zsh-async --source async.zsh
+zmodule sindresorhus/pure
+zmodule joke/zim-github-cli
