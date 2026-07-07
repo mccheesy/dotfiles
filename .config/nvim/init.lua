@@ -52,18 +52,32 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.opt.completeopt = { "menuone", "noselect", "popup" }
 
 vim.pack.add({
-	{ src = "https://github.com/rose-pine/neovim" },
-	{ src = "https://github.com/stevearc/oil.nvim" },
-	{ src = "https://github.com/nvim-mini/mini.pick", version = "stable" },
+	{ src = "https://github.com/bwpge/homekey.nvim" },
 	{ src = "https://github.com/mason-org/mason.nvim", version = "v2.3.0" },
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
-	{ src = "https://github.com/bwpge/homekey.nvim" }
+	{ src = "https://github.com/nvim-mini/mini.pick", version = "stable" },
+	{ src = "https://github.com/rose-pine/neovim" },
+	{ src = "https://github.com/stevearc/oil.nvim" },
+	{ src = "https://github.com/willyelm/pulse.nvim" },
 })
 
-require("oil").setup()
-require("mini.pick").setup()
-require("mason").setup()
 require("homekey").setup()
+require("mason").setup()
+require("mini.pick").setup()
+require("oil").setup()
+require("prose").setup()
+require("pulse").setup({
+	cmdline = false, -- keep native ':' prompt (experimental flag off)
+	position = "top",
+	border = "rounded",
+	navigators = {
+		files = {
+			git = {
+				enable = true -- powers '~' git mode
+			}
+		}
+	}
+})
 
 vim.cmd("colorscheme rose-pine")
 vim.cmd(":hi statusline guibg=NONE")
@@ -89,67 +103,40 @@ vim.lsp.enable({
 
 map("n", "<leader> ", "<Cmd>nohlsearch<CR>", { desc = "Clear highlighting" })
 
-map({ "n", "v", "x" }, "<leader>fg", "<Cmd>Pick grep_live<CR>", { desc = "Live grep" })
-map({ "n", "v", "x" }, "<leader>ff", "<Cmd>Pick files<CR>", { desc = "Files" })
-map({ "n", "v", "x" }, "<leader>fb", "<Cmd>Pick buffers<CR>", { desc = "Buffers" })
+--map({ "n", "v", "x" }, "<leader>fg", "<Cmd>Pick grep_live<CR>", { desc = "Live grep" })
+--map({ "n", "v", "x" }, "<leader>ff", "<Cmd>Pick files<CR>", { desc = "Files" })
+--map({ "n", "v", "x" }, "<leader>fb", "<Cmd>Pick buffers<CR>", { desc = "Buffers" })
 map({ "n", "v", "x" }, "<leader>fh", "<Cmd>Pick help<CR>", { desc = "Help" })
 map({ "n", "v", "x" }, "<leader>ft", "<Cmd>Pick man<CR>", { desc = "Man pages" })
-
-map("n", "<C-q>", "<Cmd>copen<CR>", { desc = "View quickfix", silent = true })
-
 map({ "n", "v", "x" }, "<C-s>", [[:s/\V]], { desc = "Enter substitute mode in selection" })
-
-map("n", "<leader>e", "<cmd>Oil<CR>")
+map("n", "<leader>q", "<Cmd>copen<CR>", { desc = "View quickfix", silent = true })
+map("n", "<leader>p", "<Cmd>Pulse<CR>", { desc = "Command palette" })
+map("n", "<leader>e", "<Cmd>Oil<CR>")
+map("n", "<leader>wp", "<Cmd>ToggleProseMode<CR>", { desc = "Toggle focused prose mode" })
 map("n", "<leader>ww", vim.cmd.update, { desc = "Write the current buffer." })
 
-local source_vimrc = function() 
+local function source_vimrc()
 	vim.cmd.source(vim.env.MYVIMRC)
 end
 map("n", "<leader>o", source_vimrc, { desc = "Source " .. vim.fn.expand("$MYVIMRC") })
 
--- Define a toggle function for prose writing mode
-local prose_mode = false
+local function swap_splits()
+	local current_buf = vim.fn.bufnr("%")
+	local prev_buf = vim.fn.bufnr("#")
 
-local toggle_prose_mode = function()
-  prose_mode = not prose_mode
+	vim.cmd("buffer " .. prev_buf)
 
-  if prose_mode then
-    vim.opt.wrap = true
-    vim.opt.linebreak = true
-    vim.opt.number = false
-    vim.opt.relativenumber = false
-    vim.opt.cursorline = false
-	vim.opt.signcolumn = "no"
-    vim.opt.colorcolumn = ""
-    vim.opt.spell = true
-    vim.opt.conceallevel = 2
-    vim.opt.showmode = false
-    vim.opt.showcmd = false
-    vim.opt.laststatus = 0
-    vim.opt.scrolloff = 999 -- center cursor
-    vim.notify("📝 Prose mode enabled")
-  else
-    vim.opt.wrap = false
-    vim.opt.linebreak = false
-    vim.opt.number = true
-    vim.opt.relativenumber = true
-    vim.opt.cursorline = true
-	vim.opt.signcolumn = "yes"
-    vim.opt.colorcolumn = "80"
-    vim.opt.spell = false
-    vim.opt.conceallevel = 0
-    vim.opt.showmode = true
-    vim.opt.showcmd = true
-    vim.opt.laststatus = 2
-    vim.opt.scrolloff = 5
-    vim.notify("💻 Prose mode disabled")
-  end
+	if vim.fn.winnr("$") == 1 then
+		vim.cmd("vertical split")
+	end
+
+	vim.cmd("wincmd w")
+	vim.cmd("buffer " .. current_buf)
+	vim.cmd("wincmd w")
 end
+map("n", "<leader>sw", swap_splits, {
+	desc = "Split the current buffer into a vertical split",
+	noremap = true,
+	silent = true
+})
 
-vim.api.nvim_create_user_command(
-  'ToggleProseMode',
-  toggle_prose_mode,
-  { desc = 'Toggles prose mode' }
-)
-
-map("n", "<leader>wp", toggle_prose_mode, { desc = "Toggle focused prose mode" })

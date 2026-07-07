@@ -25,6 +25,10 @@
     "oil.nvim": {
       "rev": "919e155",
       "src": "https://github.com/stevearc/oil.nvim"
+    },
+    "pulse.nvim": {
+      "rev": "4c17d5813c7689840e7b1aebd43b0f46eeb54368",
+      "src": "https://github.com/willyelm/pulse.nvim"
     }
   }
 }
