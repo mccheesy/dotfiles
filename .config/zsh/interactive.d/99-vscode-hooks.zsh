@@ -1,4 +1,4 @@
-# Ensure VS Code shell integration hooks run in a stable order with p10k.
+# Ensure VS Code shell integration hooks run in a stable order with async prompts (Pure, etc.).
 
 if [[ "$TERM_PROGRAM" == "vscode" || -n "$VSCODE_SHELL_INTEGRATION" ]]; then
   autoload -Uz add-zsh-hook

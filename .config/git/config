@@ -1,6 +1,6 @@
 [user]
-	name = James D McCleese
-	email = jmccleese@gmail.com
+	name = James McCleese
+	email = James.McCleese@nbcuni.com
 	signingkey = 87C846BFCE369F0546B7C3951E95718007F7E7EC
 [init]
 	defaultBranch = trunk
@@ -10,3 +10,5 @@
 	rebase = true
 [credential]
 	helper = /usr/share/doc/git/contrib/credential/libsecret/git-credential-libsecret
+[core]
+	editor = ~/.local/bin/git-editor.sh

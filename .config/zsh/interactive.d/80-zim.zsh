@@ -22,7 +22,7 @@ if [[ -r "${ZIM_HOME}/init.zsh" ]]; then
   source "${ZIM_HOME}/init.zsh"
   # Register compdef for dots after completion system is ready
   if type compdef &>/dev/null; then
-    compdef _git dots
+    compdef _git config
   fi
 fi
 

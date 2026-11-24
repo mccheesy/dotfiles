@@ -7,5 +7,6 @@ zmodule zsh-users/zsh-history-substring-search
 zmodule zsh-users/zsh-autosuggestions
 zmodule zsh-users/zsh-completions
 zmodule completion
-zmodule romkatv/powerlevel10k
+zmodule mafredri/zsh-async --source async.zsh
+zmodule sindresorhus/pure
 zmodule joke/zim-github-cli

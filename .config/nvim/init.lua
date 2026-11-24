@@ -26,19 +26,22 @@ vim.opt.termguicolors = true
 vim.opt.undofile = true
 vim.opt.clipboard = "unnamedplus"
 
+vim.g.mapleader = " "
+local map = vim.keymap.set
+
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(ev)
 		local opts = { buffer = ev.buf }
 
-		vim.keymap.set("n", "gd", "<Cmd>lua vim.lsp.buf.definition()<CR>", opts)
-		vim.keymap.set("n", "gD", "<Cmd>lua vim.lsp.buf.declaration()<CR>", opts)
-		vim.keymap.set("n", "gi", "<Cmd>lua vim.lsp.buf.implementation<CR>", opts)
-		vim.keymap.set("n", "go", "<Cmd>lua vim.lsp.buf.type_definition<CR>", opts)
-		vim.keymap.set("n", "gr", "<Cmd>lua vim.lsp.buf.references<CR>", opts)
-		vim.keymap.set("n", "gs", "<Cmd>lua vim.lsp.buf.signature_help<CR>", opts)
-		vim.keymap.set('n', '<leader>lr', '<cmd>lua vim.lsp.buf.rename()<cr>', opts)
-		vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action, opts)
-		vim.keymap.set({ "n", "v", "x" }, "<leader>lf", vim.lsp.buf.format, opts)
+		map("n", "gd", vim.lsp.buf.definition, opts)
+		map("n", "gD", vim.lsp.buf.declaration, opts)
+		map("n", "gi", vim.lsp.buf.implementation, opts)
+		map("n", "go", vim.lsp.buf.type_definition, opts)
+		map("n", "gr", vim.lsp.buf.references, opts)
+		map("n", "gs", vim.lsp.buf.signature_help, opts)
+		map("n", "<leader>lr", vim.lsp.buf.rename, opts)
+		map("n", "<leader>la", vim.lsp.buf.code_action, opts)
+		map({ "n", "v", "x" }, "<leader>lf", vim.lsp.buf.format, opts)
 
 		local client = vim.lsp.get_client_by_id(ev.data.client_id)
 		if client ~= nil and client:supports_method("textDocument/completion") then
@@ -49,100 +52,111 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.opt.completeopt = { "menuone", "noselect", "popup" }
 
 vim.pack.add({
-	{ src = "https://github.com/rose-pine/neovim" },
-	{ src = "https://github.com/stevearc/oil.nvim" },
-	{ src = "https://github.com/nvim-mini/mini.pick", version = "stable" },
+	{ src = "https://github.com/nvim-tree/nvim-web-devicons" },
+	{ src = "https://github.com/bwpge/homekey.nvim" },
+	{ src = "https://github.com/mason-org/mason.nvim", version = "v2.3.0" },
+	{ src = "https://github.com/neovim/nvim-lspconfig" },
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
-	{ src = "https://github.com/mason-org/mason.nvim" },
-	{ src = "https://github.com/bwpge/homekey.nvim" }
+	{ src = "https://github.com/nvim-mini/mini.pick", version = "stable" },
+	{ src = "https://github.com/rose-pine/neovim" },
+	{ src = "https://github.com/sindrets/diffview.nvim" },
+	{ src = "https://github.com/NeogitOrg/neogit" },
+	{ src = "https://github.com/stevearc/oil.nvim" },
+	{ src = "https://github.com/willyelm/pulse.nvim" },
+	{ src = "https://github.com/folke/trouble.nvim" },
 })
 
-vim.cmd(":hi statusline guibg=NONE")
-vim.cmd("colorscheme rose-pine")
-
-require("oil").setup()
+require("homekey").setup()
+require("mason").setup()
 require("mini.pick").setup()
+require("oil").setup()
+require("prose").setup()
+require("pulse").setup({
+	cmdline = false,
+	position = "top",
+	border = "rounded",
+	navigators = {
+		files = {
+			git = {
+				enable = true
+			}
+		}
+	}
+})
+require("trouble").setup({})
+require("vimforce").setup()
+
+vim.cmd("colorscheme rose-pine")
+vim.cmd(":hi statusline guibg=NONE")
+
 require("nvim-treesitter.configs").setup({
-	ensure_installed = { "lua", "python", "markdown", "markdown_inline" },
+	ensure_installed = {
+		"apex",
+		"css",
+		"html",
+		"javascript",
+		"json",
+		"lua",
+		"markdown",
+		"markdown_inline",
+		"python",
+		"typescript",
+		"xml"
+	},
 	highlight = { enable = true }
 })
-require("mason").setup()
-require("homekey").setup()
 
-vim.cmd(":hi statusline guibg=NONE")
-vim.cmd("colorscheme rose-pine")
+vim.lsp.enable({
+	"apex_ls",
+	"basedpyright",
+	"bashls",
+	"cucumber_language_server",
+	"docker_language_server",
+	"eslint",
+	"gopls",
+	"haxe_language_server",
+	"jsonls",
+	"lua_ls",
+	"sqlls",
+	"stylelint_lsp",
+	"systemd_ls",
+	"ts_ls",
+	"vimls",
+	"yamlls",
+	"zk"
+})
 
-vim.lsp.enable({ "lua_ls" })
+map("n", "<leader> ", ":nohl<cr>", { desc = "Clear highlighting" })
+map({ "n", "v", "x" }, "<C-s>", [[:s/\V]], { desc = "Enter substitute mode in selection" })
+map({ "n" }, "<leader>q", ":copen<cr>", { desc = "View quickfix", silent = true })
+map({ "n" }, "<leader>p", "<cmd>Pulse<cr>")
+map({ "n" }, "<leader>e", "<cmd>Oil<cr>")
+map({ "n" }, "<leader>wp", "<cmd>ToggleProseMode<cr>", { desc = "Toggle focused prose mode" })
+map({ "n" }, "<leader>ww", "<cmd>update<cr>", { desc = "Write the current buffer." })
 
-vim.g.mapleader = " "
+-- picker keybinds
+map({ "n", "v", "x" }, "<leader>fg", "<cmd>Pick grep_live<cr>", { desc = "Live grep" })
+map({ "n", "v", "x" }, "<leader>ff", "<cmd>Pick files<cr>", { desc = "Files" })
+map({ "n", "v", "x" }, "<leader>fb", "<cmd>Pick buffers<cr>", { desc = "Buffers" })
+map({ "n", "v", "x" }, "<leader>fh", "<cmd>Pick help<cr>", { desc = "Help" })
+map({ "n", "v", "x" }, "<leader>ft", "<cmd>Pick man<cr>", { desc = "Help" })
 
-local map = vim.keymap.set
-map("n", "<leader> ", ":nohl<CR>", { desc = "Clear highlighting" })
-map({ "n", "v", "x" }, "<leader>z", "<Cmd>e ~/.config/zsh<CR>", { desc = "Edit zsh config" })
-map({ "n", "v", "x" }, "<leader>n", "<Cmd>e ~/.config/nvim<CR>", { desc = "Edit nvim config" })
-map({ "n", "v", "x" }, "<leader>o", "<Cmd>source $MYVIMRC<CR>", { desc = "Source " .. vim.fn.expand("$MYVIMRC") })
-map({ "n", "v", "x" }, "<leader>O", "<Cmd>restart<CR>", { desc = "Restart vim." })
-map({ "n", "v", "x" }, "<C-s>", [[:s/\V]], { desc = "Enter substitue mode in selection" })
-map({ "n", "v", "x" }, "<leader>fg", ":Pick grep_live<CR>", { desc = "Live grep" })
-map({ "n", "v", "x" }, "<leader>ff", ":Pick files<CR>", { desc = "Files" })
-map({ "n", "v", "x" }, "<leader>fb", ":Pick buffers<CR>", { desc = "Buffers" })
-map({ "n", "v", "x" }, "<leader>fh", ":Pick help<CR>", { desc = "Help" })
-map({ "n", "v", "x" }, "<leader>ft", ":Pick man<CR>", { desc = "Help" })
-map({ "n" }, "<leader>e", "<cmd>Oil<CR>")
-map({ "n" }, "<C-q>", ":copen<CR>", { desc = "View quickfix", silent = true })
-map({ "n" }, "<leader>ww", "<Cmd>update<CR>", { desc = "Write the current buffer." })
--- map({ "n" }, "<M-n>", "<cmd>resize +2<CR>")
--- map({ "n" }, "<M-e>", "<cmd>resize -2<CR>")
--- map({ "n" }, "<M-i>", "<cmd>vertical resize +5<CR>")
--- map({ "n" }, "<M-m>", "<cmd>vertical resize -5<CR>")
+-- trouble.nvim keybinds
+map({ "n" }, "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", { desc = "Diagnostics (Trouble)" })
+map({ "n" }, "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { desc = "Buffer Diagnostics (Trouble)" })
+map({ "n" }, "<leader>cs", "<cmd>Trouble symbols toggle focus=false<cr>", { desc = "Symbols (Trouble)" })
+map({ "n" }, "<leader>cl", "<cmd>Trouble lsp toggle focus=false win.position=right<cr>", { desc = "LSP Definitions / references / ... (Trouble)" })
+map({ "n" }, "<leader>xL", "<cmd>Trouble loclist toggle<cr>", { desc = "Location List (Trouble)" })
+map({ "n" }, "<leader>xQ", "<cmd>Trouble qflist toggle<cr>", { desc = "Quickfix List (Trouble)" })
 
--- Define a toggle function for prose writing mode
-local prose_mode = false
+local neogit = require("neogit")
+map({ "n" }, "<leader>gf", function() neogit.open({ kind = "floating" }) end, { desc = "Open Neogit UI (Floating)" })
+map({ "n" }, "<leader>gg", function() neogit.open({ kind = "replace" }) end, { desc = "Open Neogit UI (Replace)" })
+map({ "n" }, "<leader>gs", function() neogit.open({ kind = "vsplit" }) end, { desc = "Open Neogit UI (Split)" })
+map({ "n" }, "<leader>gc", function() neogit.open({ "commit" }) end, { desc = "Open Neogit (Commit)" })
 
-function ToggleProseMode()
-  prose_mode = not prose_mode
-
-  if prose_mode then
-    -- Enable prose-friendly settings
-    vim.opt.wrap = true
-    vim.opt.linebreak = true
-    vim.opt.number = false
-    vim.opt.relativenumber = false
-    vim.opt.cursorline = false
-	vim.opt.signcolumn = "no"
-    vim.opt.colorcolumn = ""
-    vim.opt.spell = true
-    vim.opt.conceallevel = 2
-    vim.opt.showmode = false
-    vim.opt.showcmd = false
-    vim.opt.laststatus = 0
-    vim.opt.scrolloff = 999 -- center cursor
-    vim.notify("📝 Prose mode enabled")
-  else
-    -- Restore your usual code editing defaults
-    vim.opt.wrap = false
-    vim.opt.linebreak = false
-    vim.opt.number = true
-    vim.opt.relativenumber = true
-    vim.opt.cursorline = true
-    vim.opt.colorcolumn = "80"
-    vim.opt.spell = false
-    vim.opt.conceallevel = 0
-    vim.opt.showmode = true
-    vim.opt.showcmd = true
-    vim.opt.laststatus = 2
-    vim.opt.scrolloff = 5
-    vim.notify("💻 Prose mode disabled")
-  end
+local function source_vimrc()
+	vim.cmd.source(vim.env.MYVIMRC)
 end
+map({ "n", "v", "x" }, "<leader>o", source_vimrc, { desc = "Source " .. vim.fn.expand("$MYVIMRC") })
 
-vim.api.nvim_create_user_command(
-  'ToggleProseMode',
-  ToggleProseMode,
-  {
-    desc = 'Toggles prose mode' -- Optional, but good practice
-  }
-)
-
--- Keybinding to toggle prose mode
-vim.keymap.set("n", "<leader>wp", ToggleProseMode, { desc = "Toggle focused prose mode" })

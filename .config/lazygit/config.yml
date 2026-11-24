@@ -18,9 +18,9 @@ gui:
 # Config relating to git
 git:
   # See https://github.com/jesseduffield/lazygit/blob/master/docs/Custom_Pagers.md
-  pagers:
-    - pager: ""
-      useConfig: true
+  diffRenderers:
+    - useConfig: true
+      type: rawGit
   merging:
     # If true, run merges in a subprocess so that if a commit message is required, Lazygit will not hang
     # Only applicable to unix users.
@@ -127,6 +127,7 @@ keybinding:
     increaseContextInDiffView: '}'
     decreaseContextInDiffView: '{'
     openDiffTool: <c-t>
+    newWorktree: w
   status:
     checkForUpdate: u
     recentRepos: <enter>
@@ -168,8 +169,6 @@ keybinding:
     setUpstream: u
     fetchRemote: f
     sortOrder: s
-  worktrees:
-    viewWorktreeOptions: w
   commits:
     squashDown: s
     renameCommit: r
@@ -189,7 +188,7 @@ keybinding:
     markCommitAsBaseForRebase: B
     tagCommit: T
     checkoutCommit: <space>
-    resetCherryPick: <c-R>
+    resetCherryPick: <c-s-r>
     copyCommitAttributeToClipboard: "y"
     openLogMenu: <c-l>
     openInBrowser: o

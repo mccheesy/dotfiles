@@ -16,7 +16,7 @@
     "editor.rulers": [100],
 
     // File Handling
-    "files.insertFinalNewline": true,
+    "files.insertFinalNewline": false,
     "files.trimFinalNewlines": true,
     "files.trimTrailingWhitespace": true,
     "files.exclude": {
@@ -25,7 +25,6 @@
 
     // Workbench & Window
     "window.newWindowDimensions": "inherit",
-    "window.menuBarVisibility": "toggle",
     "window.commandCenter": false,
     "workbench.editor.enablePreview": false,
     "workbench.editor.splitInGroupLayout": "vertical",
@@ -35,7 +34,7 @@
     "workbench.editor.decorations.colors": false,
     "workbench.sideBar.location": "right",
     "workbench.activityBar.location": "hidden",
-    "workbench.statusBar.visible": false,
+    "workbench.statusBar.visible": true,
     "workbench.startupEditor": "none",
     "workbench.tips.enabled": false,
     "workbench.welcomePage.walkthroughs.openOnInstall": false,
@@ -55,7 +54,7 @@
     "editor.renderLineHighlight": "none",
     "editor.selectionHighlight": false,
     "editor.hideCursorInOverviewRuler": true,
-    "editor.hover.enabled": false,
+    "editor.hover.enabled": "on",
     "editor.parameterHints.enabled": false,
     "editor.quickSuggestions": {
         "other": "off",
@@ -80,7 +79,6 @@
     "explorer.decorations.colors": false,
 
     // Notification Control
-    "notification.toasts": false,
     "zenMode.centerLayout": true,
     "zenMode.fullScreen": false,
     "zenMode.hideActivityBar": true,
@@ -93,7 +91,7 @@
      * ============================================
      */
     "workbench.colorTheme": "Rosé Pine",
-    "editor.fontFamily": "'M+1Code Nerd Font Mono', 'monospace', monospace",
+    "editor.fontFamily": "'Anka/Coder', 'monospace', monospace",
     "editor.fontSize": 16,
     "editor.lineHeight": 30,
     "editor.suggestFontSize": 15,
@@ -101,25 +99,13 @@
     "terminal.integrated.fontSize": 15,
     "terminal.integrated.lineHeight": 1.5,
     "terminal.integrated.inheritEnv": false,
-
-    /**
-     * ============================================
-     * CUSTOM UI STYLING
-     * ============================================
-     */
-    "customizeUI.stylesheet": {
-        ".editor .title": "background: transparent !important;",
-        ".editor .title .label-container": "visibility: hidden;",
-        // Hide top-right buttons
-        ".editor .title .actions-container .action-item a": "visibility: hidden;",
-        // Show top-right "settings goto icon"
-        ".editor .title .actions-container .action-item a[title=\"Open Settings (UI)\"]": "visibility: initial;",
-        ".editor .title .actions-container .action-item a[title=\"Open Settings (JSON)\"]": "visibility: initial;",
-        // Make it the "right-most" icon.
-        ".editor .title .actions-container": "flex-direction: row-reverse;",
-        // Only show the scrollbar on hover.
-        ".editor .scrollbar .slider": "visibility: hidden",
-        ".editor .scrollbar:hover .slider": "visibility: initial"
+    "terminal.integrated.initialHint": false,
+    "workbench.colorCustomizations": {
+        "editorCursor.foreground": "#3e97f7",
+        "activityBarBadge.background": "#e9dbb7",
+        "activityBarBadge.foreground": "#262626",
+        "statusBar.background": "#5079b0",
+        "statusBar.foreground": "#e9dbb7"
     },
 
     /**
@@ -199,19 +185,12 @@
     // Salesforce Development
     "apex.trace.server": "messages",
     "apexdox.docblock.alignItems": true,
-    "apexPMD.commandBufferSize": 32,
-    "apexPMD.jrePath": "/opt/homebrew/Cellar/openjdk@17/17.0.16/",
-    "apexPMD.runOnFileChange": true,
-    "apexPMD.runOnFileOpen": true,
-    "apexPMD.rulesets": ["apex-rules.xml"],
     "salesforcedx-vscode-core.telemetry.enabled": false,
     "salesforcedx-vscode-apex.enable-semantic-errors": true,
-    "salesforcedx-vscode-apex.java.home": "/opt/homebrew/Cellar/openjdk@17/17.0.16/",
+    "salesforcedx-vscode-apex.java.home": "/opt/homebrew/Cellar/openjdk@17/17.0.21.0.3/",
     "salesforcedx-vscode-apex.languageServer.restartBehavior": "reset",
-    "salesforcedx-vscode-core.retrieve-test-code-coverage": true,
     "salesforcedx-vscode-core.SF_LOG_LEVEL": "debug",
     "salesforcedx-vscode-soql.experimental.validateQueries": true,
-    "codeAnalyzer.enableV5": true,
     "codeAnalyzer.analyzeOnSave.enabled": true,
 
     // C/C++ Development
@@ -225,20 +204,10 @@
     "plantuml.render": "Local",
     "plantuml.exportFormat": "png",
     "plantuml.exportSubFolder": false,
-    "plantuml.jar": "/opt/homebrew/Cellar/plantuml/1.2024.8/libexec/plantuml.jar",
+    "plantuml.jar": "/opt/homebrew/Cellar/plantuml/1.2026.6/libexec/plantuml.jar",
 
     // Snowflake
     "snowflake.connectionsConfigFile": "/Users/a206730145/.snowflake/connections.toml",
-
-    // HTML Attributes Extension
-    "splitHTMLAttributes.tabSize": 4,
-    "splitHTMLAttributes.closingBracketOnNewLine": true,
-    "splitHTMLAttributes.sortOrder": [
-        "^v-.*",
-        "^:",
-        "^@",
-        "^.*=\""
-    ],
 
     /**
      * ============================================
@@ -279,7 +248,6 @@
      */
 
     // GitHub Copilot
-    "github.copilot.editor.enableAutoCompletions": true,
     "github.copilot.nextEditSuggestions.enabled": true,
     "github.copilot.enable": {
         "*": false,
@@ -287,142 +255,6 @@
         "markdown": false,
         "scminput": false
     },
-    "chat.agent.maxRequests": 50,
-
-    // Vim Configuration
-    "vim.autoindent": true,
-    "vim.changeWordIncludesWhitespace": true,
-    "vim.enableNeovim": true,
-    "vim.foldfix": true,
-    "vim.handleKeys": {
-        "<C-b>": false,
-        "<C-w>": true
-    },
-    "vim.hlsearch": true,
-    "vim.incsearch": true,
-    "vim.leader": "<space>",
-    "vim.neovimPath": "/usr/bin/nvim",
-    "vim.normalModeKeyBindings": [
-        // Clear highlighting (<leader><space>)
-        {
-            "before": ["<leader>", "<space>"],
-            "commands": [":nohl"]
-        },
-
-        // LSP FUNCTIONS
-        // Rename Symbol (<leader>lr)
-        {
-            "before": ["<leader>", "l", "r"],
-            "commands": ["editor.action.rename"]
-        },
-        // Code Actions (<leader>la)
-        {
-            "before": ["<leader>", "l", "a"],
-            "commands": ["editor.action.quickFix"]
-        },
-        // Format Document (<leader>lf)
-        {
-            "before": ["<leader>", "l", "f"],
-            "commands": ["editor.action.formatDocument"]
-        },
-
-        // FILE & SEARCH OPERATIONS
-        // Live grep (<leader>fg)
-        {
-            "before": ["<leader>", "f", "g"],
-            "commands": ["workbench.action.findInFiles"]
-        },
-        // Find files (<leader>ff)
-        {
-            "before": ["<leader>", "f", "f"],
-            "commands": ["workbench.action.quickOpen"]
-        },
-        // Find buffers (<leader>fb)
-        {
-            "before": ["<leader>", "f", "b"],
-            "commands": ["workbench.action.showAllEditors"]
-        },
-        // Find help/commands (<leader>fh)
-        {
-            "before": ["<leader>", "f", "h"],
-            "commands": ["workbench.action.showCommands"]
-        },
-
-        // NAVIGATION & WORKSPACE
-        // File explorer (<leader>e)
-        {
-            "before": ["<leader>", "e"],
-            "commands": ["workbench.view.explorer"]
-        },
-        // Save file (<leader>w)
-        {
-            "before": ["<leader>", "w"],
-            "commands": ["workbench.action.files.save"]
-        },
-
-        // CONFIGURATION ACCESS
-        // Open settings (<leader>n)
-        {
-            "before": ["<leader>", "n"],
-            "commands": ["workbench.action.openSettingsJson"]
-        },
-        // Reload window (<leader>o)
-        {
-            "before": ["<leader>", "o"],
-            "commands": ["workbench.action.reloadWindow"]
-        },
-        // Restart extensions (<leader>O)
-        {
-            "before": ["<leader>", "O"],
-            "commands": ["workbench.action.restartExtensionHost"]
-        },
-
-        // LSP NAVIGATION (matching your Neovim config)
-        // Go to Definition (gd)
-        {
-            "before": ["g", "d"],
-            "commands": ["editor.action.revealDefinition"]
-        },
-        // Go to Declaration (gD)
-        {
-            "before": ["g", "D"],
-            "commands": ["editor.action.revealDeclaration"]
-        },
-        // Go to Implementation (gi)
-        {
-            "before": ["g", "i"],
-            "commands": ["editor.action.goToImplementation"]
-        },
-        // Go to Type Definition (go)
-        {
-            "before": ["g", "o"],
-            "commands": ["editor.action.goToTypeDefinition"]
-        },
-        // Go to References (gr)
-        {
-            "before": ["g", "r"],
-            "commands": ["editor.action.goToReferences"]
-        },
-        // Signature Help (gs)
-        {
-            "before": ["g", "s"],
-            "commands": ["editor.action.triggerParameterHints"]
-        },
-
-        // ADDITIONAL VIM-STYLE SHORTCUTS
-        // Open problems/quickfix (Ctrl+q)
-        {
-            "before": ["<C-q>"],
-            "commands": ["workbench.panel.markers.view.focus"]
-        },
-        // Find and replace (Ctrl+s)
-        {
-            "before": ["<C-s>"],
-            "commands": ["editor.action.startFindReplaceAction"]
-        }
-    ],
-    "vim.surround": true,
-    "vim.useSystemClipboard": true,
 
     /**
      * ============================================
@@ -433,8 +265,8 @@
     // Atlassian (Jira & Bitbucket)
     "atlascode.bitbucket.enabled": false,
     "atlascode.jira.enabled": true,
-    "atlascode.jira.statusbar.showProduct": true,
-    "atlascode.jira.statusbar.showUser": true,
+    "atlascode.jira.statusbar.showProduct": false,
+    "atlascode.jira.statusbar.showUser": false,
     "atlascode.jira.statusbar.enabled": false,
     "atlascode.jira.startWorkBranchTemplate.customPrefixes": [
         "chore/",
@@ -477,14 +309,8 @@
         }
     ],
 
-    // YAML Schemas
-    "yaml.schemas": {
-        "file:///Users/a206730145/.vscode/extensions/atlassian.atlascode-4.0.1/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml"
-    },
-
     // Extension Telemetry & Misc
     "redhat.telemetry.enabled": false,
-    "vsicons.dontShowNewVersionMessage": true,
 
     /**
      * ============================================
@@ -493,8 +319,8 @@
      */
 
     // Problem/Error Display Control (show only on user action)
-    "problems.visibility": false,
-    "problems.showCurrentInStatus": false,
+    "problems.visibility": true,
+    "problems.showCurrentInStatus": true,
 
     // Disable Auto-Actions That Create Noise
     "extensions.ignoreRecommendations": true,
@@ -516,7 +342,6 @@
     "editor.acceptSuggestionOnCommitCharacter": false,
     "editor.acceptSuggestionOnEnter": "off",
     "editor.suggestOnTriggerCharacters": false,
-    "editor.wordBasedSuggestionsMode": "currentDocument",
 
     // File Watcher Noise Reduction
     "files.watcherExclude": {
@@ -528,5 +353,58 @@
         "**/build/**": true,
         "**/.vscode/**": true
     },
-    "zenMode.showTabs": "single"
+
+    "atlascode.rovodev.showEntitlementNotifications": false,
+    "extensions.experimental.affinity": {
+        "asvetliakov.vscode-neovim": 1
+    },
+    "vscode-neovim.logOutputToConsole": true,
+    "yaml.disableSchemaDetection": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml"
+    ],
+    "zenMode.showTabs": "single",
+
+    /**
+     * ============================================
+     * COPILOT & CHAT
+     * ============================================
+     */
+    "chat.agent.maxRequests": 50,
+    "chat.agent.sandbox.enabled": "on",
+    "chat.agent.sandbox.fileSystem.userConfiguredPaths": {
+        "readonlyPaths": [
+            "/Users/a206730145/.config/copilot",
+            "/Users/a206730145/.config/copilot/instructions",
+            "/Users/a206730145/.local/share/sf/package.json",
+            "/Users/a206730145/Code/psst-messaging/psst/main/default/classes/CalloutService.cls",
+            "/Users/a206730145/Code/psst-messaging/psst/test/default/classes/CalloutServiceTest.cls",
+            "/Users/a206730145/Code/psst-messaging/psst/main/default/classes/MockHttpResponseGenerator.cls",
+            "/Users/a206730145/Code/psst-messaging/psst/main/default/classes/CalloutService.cls-meta.xml",
+            "/Users/a206730145/Code/psst-messaging/psst"
+        ],
+        "readwritePaths": [
+            "/Users/a206730145/.agents/skills",
+            "/Users/a206730145/.sf"
+        ]
+    },
+    "chat.tools.terminal.autoApprove": {
+        "npm run test:unit": true,
+        "npx lwc-jest": true,
+        "./node_modules/.bin/lwc-jest": true
+    },
+    "chat.tools.urls.autoApprove": {
+        "https://code.visualstudio.com": true,
+        "https://github.com/microsoft/vscode/wiki/*": true,
+        "https://developer.salesforce.com": true,
+        "https://docs.snyk.io": true
+    },
+    "snyk.advanced.cliPath": "/Users/a206730145/Users/a206730145/.local/share/snyk/vscode-cli/snyk-macos-arm64",
+    "snyk.yesWelcomeNotification": false,
+    "chat.viewSessions.orientation": "stacked",
+    "salesforce.einsteinForDevelopers.advanced.debugLogging": false
 }
