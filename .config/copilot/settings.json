@@ -1,0 +1,18 @@
+{
+  "renderMarkdown": true,
+  "theme": "auto",
+  "model": "auto",
+  "enabledPlugins": {},
+  "editorMode": "vim",
+  "allowedUrls": [
+    "https://developer.salesforce.com",
+    "https://docs.github.com",
+    "https://docs.snyk.io",
+    "https://www.wiz.io"
+  ],
+  "trustedFolders": [
+	"/Users/a206730145/.agents",
+	"/Users/a206730145/.config/copilot",
+	"/Users/a206730145/.copilot"
+  ]
+}
