@@ -1,0 +1,263 @@
+tap "acsandmann/tap"
+tap "hashicorp/tap", trusted: true
+tap "osx-cross/arm", trusted: true
+tap "osx-cross/avr", trusted: true
+tap "qmk/qmk", trusted: true
+tap "snyk/tap"
+# Improved shell history for zsh, bash, fish and nushell
+brew "atuin"
+# Automatic configure script builder
+brew "autoconf"
+# Tool for generating GNU Standards-compliant Makefiles
+brew "automake"
+# Library for communicating with USB and Bluetooth HID devices
+brew "hidapi"
+# Library for USB device access
+brew "libusb"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Incredibly fast JavaScript runtime, bundler, test runner, and package manager
+brew "bun"
+# Object-file caching compiler wrapper
+brew "ccache"
+# Validate CloudFormation templates against the CloudFormation spec
+brew "cfn-lint"
+# Formatting tools for C, C++, Obj-C, Java, JavaScript, TypeScript
+brew "clang-format"
+# Cross-platform make
+brew "cmake"
+# Lightweight unit testing framework for C
+brew "cunit"
+# Good-lookin' diffs with diff-highlight and more
+brew "diff-so-fancy"
+# Load/unload environment variables based on $PWD
+brew "direnv"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GitHub command-line tool
+brew "gh"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Perfect hash function generator
+brew "gperf"
+# Generic library support script
+brew "libtool"
+# Configurable static site generator
+brew "hugo"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# Tools and libraries to manipulate images in many formats
+brew "imagemagick-full"
+# Manage your Java environment
+brew "jenv"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Implementation of the file(1) command
+brew "libmagic"
+# Multi-platform support library with a focus on asynchronous I/O
+brew "libuv"
+# Powerful, lightweight programming language
+brew "lua"
+# Package manager for the Lua programming language
+brew "luarocks"
+# Mock AWS services
+brew "moto"
+# Incremental parsing library
+brew "tree-sitter"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim", args: ["HEAD"]
+# Small build system for use with gyp or CMake
+brew "ninja"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node@22", link: true
+# On-chip debugging, in-system programming and boundary-scan testing
+brew "open-ocd"
+# Development kit for the Java programming language
+brew "openjdk@17", link: true
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# Python dependency management tool
+brew "pipenv"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# Draw UML diagrams
+brew "plantuml"
+# Object-relational database system
+brew "postgresql@14"
+# Python version management
+brew "pyenv"
+# Simple powerful testing with Python
+brew "pytest"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.13"
+# Python interface to Tcl/Tk
+brew "python-tk@3.13"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
+# Generic machine emulator and virtualizer
+brew "qemu"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# CLI tool that moves files or folder to the trash
+brew "trash"
+# Display directories as trees (with optional color/HTML output)
+brew "tree"
+# Extraction utility for .zip compressed archives
+brew "unzip"
+# List detailed info about USB devices
+brew "usbutils"
+# Zephyr meta-tool
+brew "west"
+# Internet file retriever
+brew "wget"
+# Command-line XML and HTML beautifier and content extractor
+brew "xq"
+# Command-line tool that draw plots on the terminal
+brew "youplot"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+brew "yq"
+# Next-generation plugin manager for zsh
+brew "zplug"
+# UNIX shell (command interpreter)
+brew "zsh"
+# Tiling window manager for macOS
+brew "acsandmann/tap/rift", trusted: true
+# Terraform
+brew "hashicorp/tap/terraform"
+# Vault
+brew "hashicorp/tap/vault"
+# Quantum Mechanical Keyboard (QMK) Firmware
+brew "qmk/qmk/qmk"
+# Find & fix known vulnerabilities in open-source dependencies
+brew "snyk/tap/snyk", trusted: true
+# Brings the power of Copilot coding agent directly to your terminal
+cask "copilot-cli"
+cask "font-anka-coder"
+cask "font-m+-nerd-font"
+# Minimal installer for conda specific to conda-forge
+cask "miniforge"
+vscode "42crunch.vscode-openapi"
+vscode "asvetliakov.vscode-neovim"
+vscode "atlassian.atlascode"
+vscode "bruno-api-client.bruno"
+vscode "danish-naglekar.dataverse-devtools"
+vscode "dbaeumer.vscode-eslint"
+vscode "docker.docker"
+vscode "dotjoshjohnson.xml"
+vscode "eamodio.gitlens"
+vscode "editorconfig.editorconfig"
+vscode "esbenp.prettier-vscode"
+vscode "financialforce.lana"
+vscode "foxundermoon.shell-format"
+vscode "github.vscode-codeql"
+vscode "github.vscode-github-actions"
+vscode "github.vscode-pull-request-github"
+vscode "golang.go"
+vscode "graphql.vscode-graphql"
+vscode "graphql.vscode-graphql-syntax"
+vscode "hashicorp.terraform"
+vscode "irarainey.applicationregistrations"
+vscode "jebbs.plantuml"
+vscode "llvm-vs-code-extensions.vscode-clangd"
+vscode "mechatroner.rainbow-csv"
+vscode "microsoft-isvexptools.powerplatform-vscode"
+vscode "mrmlnc.vscode-duplicate"
+vscode "ms-azure-load-testing.microsoft-testing"
+vscode "ms-azuretools.azure-dev"
+vscode "ms-azuretools.vscode-azure-github-copilot"
+vscode "ms-azuretools.vscode-azure-mcp-server"
+vscode "ms-azuretools.vscode-azureappservice"
+vscode "ms-azuretools.vscode-azurecontainerapps"
+vscode "ms-azuretools.vscode-azurefunctions"
+vscode "ms-azuretools.vscode-azureresourcegroups"
+vscode "ms-azuretools.vscode-azurestaticwebapps"
+vscode "ms-azuretools.vscode-azurestorage"
+vscode "ms-azuretools.vscode-azurevirtualmachines"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-azuretools.vscode-cosmosdb"
+vscode "ms-copilotstudio.vscode-copilotstudio"
+vscode "ms-dotnettools.upgrade-agent"
+vscode "ms-dotnettools.vscode-dotnet-runtime"
+vscode "ms-playwright.playwright"
+vscode "ms-python.debugpy"
+vscode "ms-python.isort"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-python.vscode-python-envs"
+vscode "ms-sarifvscode.sarif-viewer"
+vscode "ms-toolsai.jupyter"
+vscode "ms-toolsai.jupyter-keymap"
+vscode "ms-toolsai.jupyter-renderers"
+vscode "ms-toolsai.vscode-jupyter-cell-tags"
+vscode "ms-toolsai.vscode-jupyter-slideshow"
+vscode "ms-vscode.cmake-tools"
+vscode "ms-vscode.cpp-devtools"
+vscode "ms-vscode.cpptools"
+vscode "ms-vscode.cpptools-extension-pack"
+vscode "ms-vscode.cpptools-themes"
+vscode "ms-vscode.live-server"
+vscode "ms-vscode.makefile-tools"
+vscode "ms-vscode.vscode-node-azure-pack"
+vscode "ms-windows-ai-studio.windows-ai-studio"
+vscode "mvllow.rose-pine"
+vscode "naco-siren.gradle-language"
+vscode "ninoish.lwc-builder"
+vscode "pascalsenn.keyboard-quickfix"
+vscode "peterweinberg.apexdox-vs-code"
+vscode "qhoekman.language-plantuml"
+vscode "redhat.java"
+vscode "redhat.vscode-xml"
+vscode "redhat.vscode-yaml"
+vscode "richardwillis.vscode-gradle-extension-pack"
+vscode "salesforce.agent-script-language-client"
+vscode "salesforce.agentforce-vibes-autocomplete"
+vscode "salesforce.apex-language-server-extension"
+vscode "salesforce.salesforce-vscode-slds"
+vscode "salesforce.salesforcedx-einstein-gpt"
+vscode "salesforce.salesforcedx-metadata-visualizer-vscode"
+vscode "salesforce.salesforcedx-vscode"
+vscode "salesforce.salesforcedx-vscode-agents"
+vscode "salesforce.salesforcedx-vscode-apex"
+vscode "salesforce.salesforcedx-vscode-apex-log"
+vscode "salesforce.salesforcedx-vscode-apex-oas"
+vscode "salesforce.salesforcedx-vscode-apex-replay-debugger"
+vscode "salesforce.salesforcedx-vscode-apex-testing"
+vscode "salesforce.salesforcedx-vscode-core"
+vscode "salesforce.salesforcedx-vscode-expanded"
+vscode "salesforce.salesforcedx-vscode-lightning"
+vscode "salesforce.salesforcedx-vscode-lwc"
+vscode "salesforce.salesforcedx-vscode-metadata"
+vscode "salesforce.salesforcedx-vscode-org"
+vscode "salesforce.salesforcedx-vscode-org-browser"
+vscode "salesforce.salesforcedx-vscode-services"
+vscode "salesforce.salesforcedx-vscode-soql"
+vscode "salesforce.salesforcedx-vscode-ui-preview"
+vscode "salesforce.salesforcedx-vscode-visualforce"
+vscode "salesforce.sfdx-code-analyzer-vscode"
+vscode "sjhuangx.vscode-scheme"
+vscode "snyk-security.snyk-vulnerability-scanner"
+vscode "sohibe.java-generate-setters-getters"
+vscode "spadin.zmk-tools"
+vscode "stansw.vscode-odata"
+vscode "twxs.cmake"
+vscode "vignaeshrama.sfdx-package-xml-generator"
+vscode "vmware.vscode-concourse"
+vscode "vscjava.migrate-java-to-azure"
+vscode "vscjava.vscode-gradle"
+vscode "vscjava.vscode-java-debug"
+vscode "vscjava.vscode-java-pack"
+vscode "vscjava.vscode-java-test"
+vscode "vscjava.vscode-maven"
+vscode "vsls-contrib.codetour"
+vscode "xaver.clang-format"
+go "github.com/go-delve/delve/cmd/dlv"
+go "golang.org/x/tools/gopls"
+go "honnef.co/go/tools/cmd/staticcheck"
+npm "@earendil-works/pi-coding-agent"
+npm "@salesforce/cli"
+npm "context-mode"
+npm "corepack"
+npm "skills"
+npm "vscode-json-languageserver"
